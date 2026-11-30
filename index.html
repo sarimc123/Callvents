@@ -164,7 +164,7 @@ section{padding-block:clamp(72px,9vw,120px)}
 .foot strong{color:var(--moon);font-size:1.05rem;letter-spacing:-.02em}
 .foot p{max-width:52ch;margin-top:4px}
 
-/* Mobile call bar */
+/* Mobile call bar (hidden on desktop) */
 .callbar{display:none}
 
 @media (max-width:960px){
@@ -176,21 +176,84 @@ section{padding-block:clamp(72px,9vw,120px)}
   .split{grid-template-columns:1fr;gap:8px}
   .split>h2{position:static;margin-bottom:24px}
 }
+
+/* ---------- Phones ---------- */
 @media (max-width:760px){
-  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:56px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35)}
-  body{padding-bottom:84px}
-  .nav-call span{display:none}
-  .lsa .wrap{grid-template-columns:1fr}
-  .terms{grid-template-columns:1fr}
-  .terms div,.terms div:nth-child(even){padding:20px 0;border-left:0}
-  .results{padding:28px 24px}
-  .town{height:110px}
+  section{padding-block:56px}
+  h1{font-size:2.15rem}
+  h2{font-size:1.7rem}
+  .intro{font-size:1rem;margin-top:12px}
+  .wrap{padding-inline:20px}
+
+  /* Nav + hero */
+  .nav{height:64px}
+  .nav-call{display:none}
+  .hero{padding-bottom:120px}
+  .hero-grid{padding-top:12px;gap:36px}
+  .lead{font-size:1.05rem;margin-top:16px}
+  .actions{margin-top:24px;gap:10px}
+  .actions .btn{flex:1 1 100%}
+  .fine{font-size:.88rem}
+
+  /* Call demo */
+  .call{padding:16px 16px 18px;border-radius:16px}
+  .call-top{padding-bottom:12px}
+  .call-top b{font-size:.95rem}
+  .call-top small{font-size:.8rem}
+  .lines{gap:9px;padding-top:12px}
+  .line{grid-template-columns:62px 1fr;gap:10px;font-size:.92rem}
+  .who{font-size:.74rem}
+  .sent{margin-top:14px;padding:12px 14px}
+  .sent-head{font-size:.82rem}
+  .sent dl{font-size:.86rem}
+
+  /* Sections */
+  .track{margin-top:40px}
+  .calc-grid{margin-top:28px;gap:24px}
+  .field{padding:16px 0}
+  .results{padding:24px;gap:22px;border-radius:16px}
+  .big .res-num{font-size:2.5rem}
+  .res-num{font-size:1.8rem}
+  .res-label{font-size:.9rem}
+  .res-row{gap:16px;padding-top:20px}
+  .calc-note{font-size:.84rem}
+  .split>h2{margin-bottom:20px}
+  .row{padding:22px 0}
+  .em-list div{padding:12px 0}
+  .lsa{padding-block:48px}
+  .lsa .wrap{grid-template-columns:1fr;gap:20px}
+  .lsa .btn{width:100%}
+  .terms{grid-template-columns:1fr;margin-top:28px}
+  .terms div,.terms div:nth-child(even){padding:16px 0;border-left:0}
+  .who-note{margin-top:24px;font-size:.95rem}
+  .faq summary{padding:18px 40px 18px 0;font-size:1rem}
+  .faq details p{padding-bottom:18px}
+  .final{padding-bottom:140px}
+  .final p{font-size:1rem}
+  .town{height:96px}
+  .foot .wrap{flex-direction:column;gap:20px}
+
+  /* Call bar: slides in only after the hero, hides at the final section */
+  body{padding-bottom:80px}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:54px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35);transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform 300ms var(--ease-out),opacity 300ms var(--ease-out)}
+  .callbar.show{transform:none;opacity:1;pointer-events:auto}
+  .callbar.show:active{transform:scale(.97)}
 }
 @media (max-width:560px){
-  .track{grid-template-columns:1fr}
-  .line{grid-template-columns:1fr;gap:2px}
-  .res-row{grid-template-columns:1fr}
+  /* Steps become a vertical timeline */
+  .track{grid-template-columns:1fr;row-gap:0}
+  .track li{border-top:0;padding:0 0 26px 52px}
+  .track li:last-child{padding-bottom:0}
+  .track li::before{top:-2px}
+  .track li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:2px;background:var(--rule)}
+  .track strong{font-size:1.05rem;margin-bottom:2px}
   .em-list div{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:370px){
+  .res-row{grid-template-columns:1fr}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .callbar{transition:none}
 }
 
 /* Scroll reveal */
@@ -394,8 +457,7 @@ section{padding-block:clamp(72px,9vw,120px)}
         <a class="btn btn-lamp" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
         <a class="btn btn-line" href="tel:+10000000000">Call the demo line</a>
       </div>
-      <!-- REPLACE: your name -->
-      <p class="who-note">You'll work directly with <b>Sarim & Brady</b>. I set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
+      <p class="who-note">You'll work directly with <b>Sarim &amp; Brady</b>. We set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
     </div>
   </section>
 
@@ -404,7 +466,7 @@ section{padding-block:clamp(72px,9vw,120px)}
       <h2>Questions owners ask</h2>
       <div>
         <details><summary>Will callers know it's AI?</summary><p>Yes. It tells them up front and lets them know the call may be recorded. Most callers just want their appointment booked.</p></details>
-        <details><summary>What if it gets something wrong?</summary><p>During your trial I read every call summary and listen to anything unusual. Problems get fixed within 24 hours.</p></details>
+        <details><summary>What if it gets something wrong?</summary><p>During your trial we read every call summary and listen to anything unusual. Problems get fixed within 24 hours.</p></details>
         <details><summary>Do I need a new phone number?</summary><p>No. You keep your number and forward only the calls you miss.</p></details>
         <details><summary>Does it work with ServiceTitan, Housecall Pro, or Jobber?</summary><p>During the trial it sends booking requests you confirm, so it works no matter what you use. Connecting your system directly can come after.</p></details>
         <details><summary>Does it replace my office staff?</summary><p>No. It only answers calls that would otherwise go to voicemail.</p></details>
@@ -518,6 +580,20 @@ section{padding-block:clamp(72px,9vw,120px)}
 
   [missed, rate, value].forEach(el => el.addEventListener('input', update));
   update();
+})();
+
+/* Mobile call bar: show only when the hero and final section are off screen */
+(() => {
+  const bar = document.querySelector('.callbar');
+  const zones = [document.querySelector('.hero'), document.querySelector('.final')].filter(Boolean);
+  if (!bar) return;
+  if (!('IntersectionObserver' in window) || !zones.length) { bar.classList.add('show'); return; }
+  const visible = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    bar.classList.toggle('show', visible.size === 0);
+  });
+  zones.forEach(z => io.observe(z));
 })();
 
 /* Scroll reveal */
