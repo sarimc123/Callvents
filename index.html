@@ -535,14 +535,14 @@ section{padding-block:clamp(72px,9vw,120px)}
     sent.classList.remove('on');
     const start = performance.now();
     timer.textContent = '00:00';
-    tick = setInterval(() => { timer.textContent = fmt((performance.now() - start) / 1000 * 6); }, 250);
+    tick = setInterval(() => { timer.textContent = fmt((performance.now() - start) / 1000 * 11); }, 200);
 
-    let t = 500;
+    let t = 300;
     lines.forEach(l => {
       waits.push(setTimeout(() => l.classList.add('on'), t));
-      t += Math.max(900, l.textContent.length * 26);
+      t += Math.max(550, l.textContent.length * 13);
     });
-    waits.push(setTimeout(() => { clearInterval(tick); sent.classList.add('on'); }, t + 200));
+    waits.push(setTimeout(() => { clearInterval(tick); sent.classList.add('on'); }, t + 100));
     waits.push(setTimeout(() => {
       card.classList.add('reset');
       waits.push(setTimeout(play, 260));
