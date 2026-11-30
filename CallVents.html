@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallVents | AI receptionist for HVAC shops</title>
+<meta name="description" content="CallVents answers the calls your HVAC shop misses, books the job, and sends you the details within a minute. Try it free for 14 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --night:#13233A; --night-2:#1A2E4A; --night-line:#2A4266; --ground:#0B1626;
+  --moon:#E8EEF6; --haze:#9DB0C8; --lamp:#F3B65B; --lamp-deep:#E39F3A;
+  --paper:#EEF1F4; --card:#F7F8FA; --ink:#14213A; --slate:#56657A; --rule:#CDD5DE;
+  --alarm:#C3422C;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.8vw,3.7rem)}
+h2{font-size:clamp(1.8rem,3.2vw,2.6rem);max-width:20ch}
+h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.015em}
+p{max-width:62ch}
+section{padding-block:clamp(72px,9vw,120px)}
+.intro{margin-top:16px;color:var(--slate);font-size:1.1rem}
+
+/* Heading-left, content-right layout */
+.split{display:grid;grid-template-columns:.38fr .62fr;gap:48px;align-items:start}
+.split>h2{position:sticky;top:40px}
+
+/* Buttons */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:1.02rem;text-decoration:none;border:1.5px solid transparent;transition:transform 150ms ease,background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.btn:active{transform:scale(.97)}
+.btn-lamp{background:var(--lamp);color:var(--night)}
+.btn-lamp:hover{background:var(--lamp-deep)}
+.btn-line-night{border-color:rgba(232,238,246,.45);color:var(--moon)}
+.btn-line-night:hover{border-color:var(--moon);background:rgba(232,238,246,.06)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* Town silhouette */
+.town{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none}
+
+/* Hero */
+.hero{background:var(--night);color:var(--moon);position:relative;overflow:hidden;padding-bottom:170px}
+.nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.logo svg{width:26px;height:26px}
+.nav-call{font-weight:600;font-size:.92rem;text-decoration:none;padding:9px 16px;border:1.5px solid rgba(232,238,246,.35);border-radius:999px;font-variant-numeric:tabular-nums;transition:border-color 150ms ease}
+.nav-call:hover{border-color:var(--moon)}
+.nav-call span{color:var(--haze);margin-right:6px}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center;padding-top:clamp(28px,5vw,64px)}
+.lead{margin-top:22px;font-size:1.18rem;color:#C3CFDE}
+.fine{margin-top:16px;font-size:.92rem;color:var(--haze)}
+
+/* Live call card */
+.call{background:var(--night-2);border:1px solid var(--night-line);border-radius:18px;padding:20px 22px 22px;box-shadow:0 40px 80px -40px rgba(4,10,22,.7)}
+.call-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--night-line)}
+.call-top b{display:block;font-size:1rem;color:var(--moon)}
+.call-top small{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--haze);margin-top:2px}
+.call-top small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lamp)}
+.timer{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--haze);padding-top:2px}
+.lines{list-style:none;padding:16px 0 0;display:grid;gap:11px}
+.line{display:grid;grid-template-columns:78px 1fr;gap:12px;font-size:.97rem;line-height:1.45;color:var(--moon)}
+.who{font-size:.8rem;font-weight:600;color:var(--haze);padding-top:3px}
+.ai .who{color:var(--lamp)}
+.sent{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:12px;padding:14px 16px;transform-origin:50% 100%}
+.sent-head{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:8px}
+.sent-head b{font-weight:700}
+.sent-head span{color:var(--slate);font-variant-numeric:tabular-nums}
+.sent dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:.92rem}
+.sent dt{color:var(--slate)}
+.sent dd{margin:0;font-weight:600}
+.js .line{opacity:0;transform:translateY(6px)}
+.js .sent{opacity:0;transform:scale(.96)}
+.js .line.on{opacity:1;transform:none;transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+.js .sent.on{opacity:1;transform:none;transition:opacity 280ms var(--ease-out),transform 280ms var(--ease-out)}
+.call.reset .line,.call.reset .sent{opacity:0!important;transition:opacity 200ms ease!important}
+
+/* Flow */
+.track{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s;border-top:2px solid var(--ink)}
+.track li{counter-increment:s;position:relative;padding-top:40px}
+.track li::before{content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.track li:last-child::before{background:var(--lamp);border-color:var(--lamp)}
+.track strong{display:block;font-size:1.1rem;margin-bottom:6px}
+.track p{color:var(--slate)}
+
+/* Savings calculator */
+.calc{border-top:1px solid var(--rule)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:stretch}
+.field{padding:22px 0;border-bottom:1px solid var(--rule)}
+.field:first-child{border-top:2px solid var(--ink)}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.field label{font-weight:700}
+.field output{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.field input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin-top:10px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--rule) var(--p,50%)) center/100% 6px no-repeat;cursor:pointer}
+.field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink);transition:transform 150ms ease}
+.field input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1)}
+.field input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink)}
+.field input[type=range]::-moz-range-track{background:transparent}
+.results{background:var(--night);color:var(--moon);border-radius:18px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.res-num{display:block;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.05}
+.big .res-num{color:var(--lamp);font-size:clamp(2.6rem,5vw,3.8rem)}
+.res-label{display:block;margin-top:6px;color:#C3CFDE}
+.res-sub{display:block;margin-top:4px;font-size:.92rem;color:var(--haze);font-variant-numeric:tabular-nums}
+.res-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--night-line);padding-top:24px}
+.calc-note{margin-top:20px;font-size:.88rem;color:var(--slate)}
+
+/* Handles */
+.handles{border-top:1px solid var(--rule)}
+.row{padding:28px 0;border-bottom:1px solid var(--rule)}
+.row:first-child{border-top:2px solid var(--ink)}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row p{margin-top:10px;color:var(--slate)}
+.row-alarm h3{color:var(--alarm)}
+.em-list{margin-top:18px}
+.em-list div{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding:14px 0;border-top:1px solid var(--rule)}
+.em-list dt{font-weight:700}
+.em-list dd{margin:0}
+
+/* LSA band */
+.lsa{background:var(--night);color:var(--moon);padding-block:64px}
+.lsa .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.lsa h2{font-size:clamp(1.4rem,2.6vw,2rem);max-width:none}
+.lsa p{color:#C3CFDE;margin-top:10px}
+
+/* Trial */
+.terms{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--rule)}
+.terms div{padding:22px 32px 22px 0;border-bottom:1px solid var(--rule)}
+.terms div:nth-child(even){padding:22px 0 22px 32px;border-left:1px solid var(--rule)}
+.terms dt{font-weight:700}
+.terms dd{margin:4px 0 0;color:var(--slate)}
+.who-note{margin-top:32px;color:var(--slate)}
+.who-note b{color:var(--ink)}
+
+/* FAQ */
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:2px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:700;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:500;color:var(--slate)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding-bottom:22px;color:var(--slate)}
+
+/* Final + footer */
+.final{background:var(--night);color:var(--moon);position:relative;overflow:hidden;padding-bottom:210px}
+.final h2{max-width:18ch}
+.final p{margin-top:16px;color:#C3CFDE;font-size:1.1rem}
+.foot{background:var(--ground);color:var(--haze);font-size:.9rem;padding-block:36px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+.foot strong{color:var(--moon);font-size:1.05rem;letter-spacing:-.02em}
+.foot p{max-width:52ch;margin-top:4px}
+
+/* Mobile call bar */
+.callbar{display:none}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .call{max-width:540px}
+  .track{grid-template-columns:1fr 1fr;row-gap:56px;border-top:0}
+  .track li{border-top:2px solid var(--ink)}
+  .calc-grid{grid-template-columns:1fr;gap:32px}
+  .split{grid-template-columns:1fr;gap:8px}
+  .split>h2{position:static;margin-bottom:24px}
+}
+@media (max-width:760px){
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:56px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35)}
+  body{padding-bottom:84px}
+  .nav-call span{display:none}
+  .lsa .wrap{grid-template-columns:1fr}
+  .terms{grid-template-columns:1fr}
+  .terms div,.terms div:nth-child(even){padding:20px 0;border-left:0}
+  .results{padding:28px 24px}
+  .town{height:110px}
+}
+@media (max-width:560px){
+  .track{grid-template-columns:1fr}
+  .line{grid-template-columns:1fr;gap:2px}
+  .res-row{grid-template-columns:1fr}
+  .em-list div{grid-template-columns:1fr;gap:4px}
+}
+
+/* Scroll reveal */
+.js .reveal{opacity:0;transform:translateY(24px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity 800ms var(--ease-soft),transform 900ms var(--ease-soft);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Town silhouette, drawn once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="town" viewBox="0 0 1440 160">
+    <g fill="#0F1C30">
+      <path d="M20 150V96L80 58L140 96V150Z"/><rect x="104" y="62" width="12" height="24"/>
+      <path d="M170 150V108L215 78L260 108V150Z"/>
+      <path d="M300 150V90L370 46L440 90V150Z"/><rect x="398" y="52" width="13" height="26"/>
+      <path d="M520 150V104L570 70L620 104V150Z"/>
+      <path d="M660 150V110L720 78L780 110V150Z"/><rect x="780" y="118" width="74" height="32"/>
+      <path d="M900 150V94L960 56L1020 94V150Z"/><rect x="980" y="60" width="12" height="22"/>
+      <path d="M1060 150V106L1105 76L1150 106V150Z"/>
+      <path d="M1190 150V92L1255 52L1320 92V150Z"/>
+      <path d="M1350 150V108L1395 78L1440 108V150Z"/>
+    </g>
+    <g fill="#1A2B45">
+      <rect x="44" y="108" width="14" height="16"/><rect x="102" y="108" width="14" height="16"/>
+      <rect x="207" y="116" width="14" height="16"/>
+      <rect x="330" y="104" width="16" height="18"/><rect x="358" y="122" width="22" height="28"/>
+      <rect x="548" y="114" width="14" height="16"/><rect x="580" y="114" width="14" height="16"/>
+      <rect x="700" y="120" width="14" height="14"/><rect x="730" y="120" width="14" height="14"/>
+      <rect x="930" y="106" width="14" height="16"/>
+      <rect x="1097" y="116" width="14" height="16"/>
+      <rect x="1220" y="104" width="14" height="16"/><rect x="1276" y="104" width="14" height="16"/>
+      <rect x="1387" y="118" width="14" height="16"/>
+      <rect x="448" y="128" width="30" height="22" rx="2"/>
+    </g>
+    <path d="M452 134h22M452 139h22M452 144h22" stroke="#0F1C30" stroke-width="2"/>
+    <rect x="392" y="104" width="16" height="18" fill="#F3B65B"/>
+    <rect x="976" y="106" width="14" height="16" fill="#F3B65B" opacity=".35"/>
+    <rect x="0" y="148" width="1440" height="12" fill="#0B1626"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="CallVents home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="#F3B65B">
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
+        </g>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      CallVents
+    </a>
+    <!-- REPLACE: demo number (link + text) -->
+    <a class="nav-call" href="tel:+10000000000"><span>Demo line</span>(000) 000-0000</a>
+  </div>
+
+  <div class="wrap hero-grid" id="top">
+    <div>
+      <h1>When your HVAC shop can't pick up, CallVents does.</h1>
+      <p class="lead">HVAC shops miss about 2 of every 3 calls. CallVents answers after hours and while you're on a job, books the appointment, and sends you the details within a minute.</p>
+      <div class="actions">
+        <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
+        <!-- REPLACE: Cal.com link -->
+        <a class="btn btn-line-night" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+      </div>
+      <p class="fine">Free for 14 days. No card needed. Built only for HVAC shops.</p>
+    </div>
+
+    <div class="call" id="call" role="region" aria-label="Example after-hours call answered by CallVents">
+      <div class="call-top">
+        <div><b>Ridgeline Heating &amp; Air</b><small>Answered by CallVents</small></div>
+        <span class="timer" aria-hidden="true">00:00</span>
+      </div>
+      <ol class="lines">
+        <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline Heating &amp; Air. I'm the AI assistant, and this call may be recorded. How can I help?</span></li>
+        <li class="line"><span class="who">Caller</span><span>Our furnace quit and it's 19 degrees out.</span></li>
+        <li class="line ai"><span class="who">CallVents</span><span>I'm sorry. What's your name and address?</span></li>
+        <li class="line"><span class="who">Caller</span><span>Maria Lopez, 412 Oak Street.</span></li>
+        <li class="line ai"><span class="who">CallVents</span><span>Thanks, Maria. Is anyone in the home elderly, or an infant?</span></li>
+        <li class="line"><span class="who">Caller</span><span>No, just us.</span></li>
+        <li class="line ai"><span class="who">CallVents</span><span>You're booked for tomorrow between 9 and 11 AM. You'll get a text confirmation shortly.</span></li>
+      </ol>
+      <div class="sent">
+        <div class="sent-head"><b>Sent to the owner</b><span>11:42 PM</span></div>
+        <dl>
+          <dt>Name</dt><dd>Maria Lopez</dd>
+          <dt>Issue</dt><dd>No heat, furnace quit</dd>
+          <dt>Address</dt><dd>412 Oak St</dd>
+          <dt>Booked</dt><dd>Thu, 9–11 AM</dd>
+          <dt>Emergency</dt><dd>No</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <svg class="town" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#town" width="1440" height="160"/></svg>
+</header>
+
+<main>
+
+  <section class="flow">
+    <div class="wrap">
+      <h2>What happens to a missed call</h2>
+      <p class="intro">Your main line works the same as today. CallVents only gets the calls that would have gone to voicemail.</p>
+      <ol class="track">
+        <li><strong>A customer calls your shop</strong><p>Your normal number. Nothing changes for them.</p></li>
+        <li><strong>Nobody picks up</strong><p>You're on a roof, on another call, or it's 11pm.</p></li>
+        <li><strong>CallVents answers</strong><p>It books the job, answers questions, or transfers emergencies to you.</p></li>
+        <li><strong>You get the details</strong><p>Name, issue, address, and booked time, by text or email, within a minute.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="calc" id="savings">
+    <div class="wrap">
+      <h2>What your missed calls could be worth</h2>
+      <p class="intro">Set the numbers to match your shop. These are estimates, not promises.</p>
+      <div class="calc-grid">
+        <form class="inputs" onsubmit="return false">
+          <div class="field">
+            <div class="field-top"><label for="c-missed">Missed calls per week</label><output id="o-missed" for="c-missed">12</output></div>
+            <input type="range" id="c-missed" min="1" max="60" step="1" value="12">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">30%</output></div>
+            <input type="range" id="c-rate" min="10" max="80" step="5" value="30">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$350</output></div>
+            <input type="range" id="c-value" min="100" max="1500" step="25" value="350">
+          </div>
+        </form>
+        <div class="results" aria-live="polite">
+          <div class="res big">
+            <span class="res-num" id="r-rev">$5,600</span>
+            <span class="res-label">a month in jobs you could be booking</span>
+            <span class="res-sub" id="r-year">About $67,200 a year</span>
+          </div>
+          <div class="res-row">
+            <div class="res"><span class="res-num" id="r-jobs">16</span><span class="res-label">extra jobs a month</span></div>
+            <div class="res"><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note">Estimates from your numbers. Average job value starts at $350, the 2026 national average for an HVAC repair. Time assumes about 5 minutes per callback.</p>
+    </div>
+  </section>
+
+  <section class="handles">
+    <div class="wrap split">
+      <h2>It knows when to book and when to get you on the phone</h2>
+      <div>
+        <div class="row">
+          <h3>Booking the job</h3>
+          <p>Checks that the address is in your service area, finds an open slot on your calendar, and books it. If you'd rather approve each one yourself, it takes the request and you confirm.</p>
+        </div>
+        <div class="row">
+          <h3>Answering questions</h3>
+          <p>Uses a list you give it: hours, service area, what you work on, and only the prices you want shared. Anything it can't answer becomes a message for you.</p>
+        </div>
+        <div class="row row-alarm">
+          <h3>Emergencies skip the line</h3>
+          <p>Some calls can't wait for a callback. These are handled first, every time.</p>
+          <dl class="em-list">
+            <div><dt>Gas smell</dt><dd>Tells the caller to leave the house and call 911 or the gas company from outside, then transfers to you.</dd></div>
+            <div><dt>Carbon monoxide alarm</dt><dd>Tells them to get everyone outside and call 911, then transfers to you.</dd></div>
+            <div><dt>No heat, with elderly people or infants at home</dt><dd>Transfers to you right away.</dd></div>
+            <div><dt>Any emergency you don't pick up</dt><dd>Takes full details, tells the caller you'll call back, and sends you an urgent alert.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lsa">
+    <div class="wrap">
+      <div>
+        <h2>Running Google Local Services Ads?</h2>
+        <p>Google now bills you for unanswered business-hours calls when the caller stays on the line more than 20 seconds. That's a lead you paid for and never talked to.</p>
+      </div>
+      <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
+    </div>
+  </section>
+
+  <section class="trial">
+    <div class="wrap">
+      <h2>Try it free for 14 days</h2>
+      <p class="intro">The trial covers after-hours and overflow calls only. Your phone rings exactly like it does now.</p>
+      <dl class="terms">
+        <div><dt>Setup</dt><dd>One short call to go over your hours, service area, services, and who gets emergency transfers.</dd></div>
+        <div><dt>Call forwarding</dt><dd>We turn it on together for your phone carrier while we're on the call.</dd></div>
+        <div><dt>Weekly report</dt><dd>Calls caught, jobs booked, and estimated revenue saved.</dd></div>
+        <div><dt>Day 14</dt><dd>Keep it, or turn forwarding off. Nothing to cancel.</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-lamp" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+        <a class="btn btn-line" href="tel:+10000000000">Call the demo line</a>
+      </div>
+      <!-- REPLACE: your name -->
+      <p class="who-note">You'll work directly with <b>[Your name]</b>. I set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap split">
+      <h2>Questions owners ask</h2>
+      <div>
+        <details><summary>Will callers know it's AI?</summary><p>Yes. It tells them up front and lets them know the call may be recorded. Most callers just want their appointment booked.</p></details>
+        <details><summary>What if it gets something wrong?</summary><p>During your trial I read every call summary and listen to anything unusual. Problems get fixed within 24 hours.</p></details>
+        <details><summary>Do I need a new phone number?</summary><p>No. You keep your number and forward only the calls you miss.</p></details>
+        <details><summary>Does it work with ServiceTitan, Housecall Pro, or Jobber?</summary><p>During the trial it sends booking requests you confirm, so it works no matter what you use. Connecting your system directly can come after.</p></details>
+        <details><summary>Does it replace my office staff?</summary><p>No. It only answers calls that would otherwise go to voicemail.</p></details>
+        <details><summary>What happens after 14 days?</summary><p>If it's booking jobs, we talk about a monthly plan. If not, you turn off forwarding and that's it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Someone's furnace will quit tonight. Who picks up?</h2>
+      <p>Call the demo line and try to trip it up. Ask about pricing, give it an address outside the service area, or tell it you smell gas.</p>
+      <div class="actions">
+        <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
+        <a class="btn btn-line-night" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+      </div>
+    </div>
+    <svg class="town" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#town" width="1440" height="160"/></svg>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <strong>CallVents</strong>
+      <p>AI receptionist for HVAC shops.</p>
+      <!-- REPLACE: business email -->
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+    <div>
+      <p>Calls handled by CallVents are recorded and used only to serve the business that receives them.</p>
+      <p>Missed-call figure: Invoca 2026 Home Services Benchmarks. Job value: Fixr 2026 HVAC repair cost guide. The call above is an example.</p>
+      <p>© 2026 CallVents</p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-lamp callbar" href="tel:+10000000000">Call the demo line</a>
+
+<script>
+/* Live call demo */
+(() => {
+  const card = document.getElementById('call');
+  if (!card) return;
+  const lines = [...card.querySelectorAll('.line')];
+  const sent = card.querySelector('.sent');
+  const timer = card.querySelector('.timer');
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lines.forEach(l => l.classList.add('on'));
+    sent.classList.add('on');
+    timer.textContent = '01:12';
+    return;
+  }
+
+  let waits = [], tick = null, running = false;
+  const stop = () => { waits.forEach(clearTimeout); waits = []; clearInterval(tick); };
+
+  function play() {
+    stop();
+    running = true;
+    card.classList.remove('reset');
+    lines.forEach(l => l.classList.remove('on'));
+    sent.classList.remove('on');
+    const start = performance.now();
+    timer.textContent = '00:00';
+    tick = setInterval(() => { timer.textContent = fmt((performance.now() - start) / 1000 * 6); }, 250);
+
+    let t = 500;
+    lines.forEach(l => {
+      waits.push(setTimeout(() => l.classList.add('on'), t));
+      t += Math.max(900, l.textContent.length * 26);
+    });
+    waits.push(setTimeout(() => { clearInterval(tick); sent.classList.add('on'); }, t + 200));
+    waits.push(setTimeout(() => {
+      card.classList.add('reset');
+      waits.push(setTimeout(play, 260));
+    }, t + 7000));
+  }
+
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !running) play();
+    else if (!e.isIntersecting && running) { stop(); running = false; }
+  }, { threshold: 0.3 }).observe(card);
+})();
+
+/* Savings calculator */
+(() => {
+  const $ = id => document.getElementById(id);
+  const missed = $('c-missed'), rate = $('c-rate'), value = $('c-value');
+  if (!missed) return;
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+
+  function update() {
+    const m = +missed.value, r = +rate.value / 100, v = +value.value;
+    $('o-missed').textContent = m;
+    $('o-rate').textContent = rate.value + '%';
+    $('o-value').textContent = money(v);
+    const callsPerMonth = m * 52 / 12;
+    const jobs = Math.round(callsPerMonth * r);
+    const revenue = jobs * v;
+    $('r-jobs').textContent = jobs;
+    $('r-rev').textContent = money(revenue);
+    $('r-year').textContent = 'About ' + money(revenue * 12) + ' a year';
+    $('r-hours').textContent = (callsPerMonth * 5 / 60).toFixed(1) + ' hrs';
+    [missed, rate, value].forEach(fill);
+  }
+
+  [missed, rate, value].forEach(el => el.addEventListener('input', update));
+  update();
+})();
+
+/* Scroll reveal */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = [
+    '.flow h2, .flow .intro', '.track li',
+    '.calc h2, .calc .intro', '.calc-grid', '.calc-note',
+    '.handles h2', '.handles .row',
+    '.lsa .wrap',
+    '.trial h2, .trial .intro', '.terms > div', '.trial .actions, .who-note',
+    '.faq h2', '.faq details',
+    '.final .wrap'
+  ];
+  groups.forEach(sel => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms');
+    });
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
