@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-  CallVents landing page, v5
+  CallVents landing page, v6
 
   STILL NEEDED BEFORE LAUNCH
-  1. Demo phone number and booking link: fill in the SETTINGS block just below.
-     Until then, every button opens an email to callventswork@gmail.com.
+  1. Demo phone number: fill in the SETTINGS block just below.
+     Until then, the trial buttons open an email to callventswork@gmail.com.
   2. Your domain: uncomment the canonical and og:url lines once you own one.
   3. Privacy and terms pages: add them, then uncomment the footer links.
   4. A monthly price, if you want one shown. See "What happens after 14 days?"
@@ -17,7 +17,7 @@
 window.CALLVENTS = {
   phone: "",       // digits with country code, like "+1XXXXXXXXXX". Also fills in the footer
   phoneShown: "",  // the same number as visitors should read it
-  booking: ""      // full booking link, like "https://cal.com/your-name/15min"
+  booking: "https://cal.com/team-lkzkkl/meeting"  // full Cal.com link. Also loads the calendar on the page
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -222,7 +222,6 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .card dl div{padding:16px 0;border-top:1px solid var(--rule)}
 .card dt{font-weight:700}
 .card dd{color:var(--slate)}
-.soon{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:.8rem;font-weight:700;white-space:nowrap}
 
 /* Google ads band */
 .lsa{padding-block:64px}
@@ -230,7 +229,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .lsa h2{font-size:clamp(1.4rem,2.6vw,2rem);max-width:none}
 .lsa p{color:var(--dusk);margin-top:10px}
 
-.soon{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:.8rem;letter-spacing:0;vertical-align:2px;white-space:nowrap}
+.soon{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:.8rem;font-weight:700;letter-spacing:0;vertical-align:2px;white-space:nowrap}
 
 /* Trial */
 .trial{border-top:1px solid var(--rule)}
@@ -239,6 +238,12 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .checks svg{width:28px;height:28px;flex:none;border-radius:50%;background:var(--lamp);padding:6px;fill:none;stroke:var(--night);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .trial .actions{margin-top:40px}
 .who-note{margin-top:22px;color:var(--slate)}
+
+/* Booking calendar */
+.book{border-top:1px solid var(--rule)}
+.book-cal{margin-top:36px;min-height:560px;background:#fff;border-radius:18px;overflow:hidden}
+.book-alt{margin-top:16px;font-size:.92rem;color:var(--slate)}
+html:not(.js) .book-cal{display:none}
 
 /* FAQ */
 .faq{border-top:1px solid var(--rule)}
@@ -336,6 +341,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
   .lsa .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
   .checks{margin-top:28px}
   .trial .actions{margin-top:30px}
+  .book-cal{margin-top:24px;border-radius:16px}
   .faq summary{padding:18px 40px 18px 0;font-size:1rem}
   .final{padding-bottom:calc(var(--street) + 40px)}
   .final p{font-size:1.05rem}
@@ -403,7 +409,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 <header class="hero dark" id="top">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="CallVents home">
-      <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
+      <svg class="fan" data-fan viewBox="0 0 32 32" aria-hidden="true">
         <g class="waves" fill="none" stroke="#F3B65B" stroke-width="1.8" stroke-linecap="round">
           <path d="M33.2 7.7a19 19 0 0 1 0 16.6M-1.2 7.7a19 19 0 0 0 0 16.6"/>
           <path d="M36.8 6a23 23 0 0 1 0 20M-4.8 6a23 23 0 0 0 0 20"/>
@@ -422,6 +428,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       <a href="#savings">Savings</a>
       <a href="#how">How it works</a>
       <a href="#trial">Free trial</a>
+      <a href="#book">Book a call</a>
       <a href="#questions">Questions</a>
     </nav>
     <a class="nav-call" data-link="number" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start free trial</a>
@@ -433,26 +440,26 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       <p class="lead">After hours or out on a job, it answers your customers, takes the booking, and sends you the details within a minute.</p>
       <div class="actions">
         <a class="btn btn-lamp" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
-        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
+        <a class="btn btn-line" data-link="book" href="https://cal.com/team-lkzkkl/meeting">Book a 15-minute call</a>
       </div>
       <p class="fine">Free for 14 days. No card needed. Built only for HVAC shops.</p>
     </div>
 
     <div class="call" id="call" role="region" aria-label="Example calls answered by CallVents">
       <div class="call-top">
-        <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
-        <g class="waves" fill="none" stroke="#F3B65B" stroke-width="1.8" stroke-linecap="round">
-          <path d="M33.2 7.7a19 19 0 0 1 0 16.6M-1.2 7.7a19 19 0 0 0 0 16.6"/>
-          <path d="M36.8 6a23 23 0 0 1 0 20M-4.8 6a23 23 0 0 0 0 20"/>
-        </g>
-        <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
-        <g class="pop"><g class="blades" fill="#F3B65B">
-          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
-          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
-          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
-        </g></g>
-        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
-      </svg>
+        <svg class="fan" data-fan viewBox="0 0 32 32" aria-hidden="true">
+          <g class="waves" fill="none" stroke="#F3B65B" stroke-width="1.8" stroke-linecap="round">
+            <path d="M33.2 7.7a19 19 0 0 1 0 16.6M-1.2 7.7a19 19 0 0 0 0 16.6"/>
+            <path d="M36.8 6a23 23 0 0 1 0 20M-4.8 6a23 23 0 0 0 0 20"/>
+          </g>
+          <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
+          <g class="pop"><g class="blades" fill="#F3B65B">
+            <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
+            <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
+            <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
+          </g></g>
+          <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+        </svg>
         <div><b>Ridgeline Heating &amp; Air</b><small class="status">Answered by CallVents</small></div>
         <span class="timer" aria-hidden="true">00:00</span>
       </div>
@@ -580,45 +587,45 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
           <div class="story-grid">
             <div class="swap">
               <ol class="pile" aria-hidden="true">
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 7:42 AM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 12:15 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 6:03 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 10:42 AM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 8:27 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 1:15 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 11:42 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 8:50 AM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 4:18 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Fri 2:31 PM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sat 9:36 AM</span></li>
-            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sun 7:05 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 7:42 AM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 12:15 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 6:03 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 10:42 AM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 8:27 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 1:15 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 11:42 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 8:50 AM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 4:18 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Fri 2:31 PM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sat 9:36 AM</span></li>
+                <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sun 7:05 PM</span></li>
               </ol>
               <form onsubmit="return false">
-          <div class="field">
-            <div class="field-top"><label for="c-missed">Missed calls per week</label><output id="o-missed" for="c-missed">12</output></div>
-            <input type="range" style="--p:18.6%" id="c-missed" min="1" max="60" step="1" value="12">
-          </div>
-          <div class="field">
-            <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">20%</output></div>
-            <input type="range" style="--p:20%" id="c-rate" min="5" max="80" step="5" value="20">
-          </div>
-          <div class="field">
-            <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$375</output></div>
-            <input type="range" style="--p:14.5%" id="c-value" min="100" max="2000" step="25" value="375">
-          </div>
-        </form>
+                <div class="field">
+                  <div class="field-top"><label for="c-missed">Missed calls per week</label><output id="o-missed" for="c-missed">12</output></div>
+                  <input type="range" style="--p:18.6%" id="c-missed" min="1" max="60" step="1" value="12">
+                </div>
+                <div class="field">
+                  <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">20%</output></div>
+                  <input type="range" style="--p:20%" id="c-rate" min="5" max="80" step="5" value="20">
+                </div>
+                <div class="field">
+                  <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$375</output></div>
+                  <input type="range" style="--p:14.5%" id="c-value" min="100" max="2000" step="25" value="375">
+                </div>
+              </form>
             </div>
             <div class="results dark">
-          <div class="big">
-            <span class="res-num" id="r-rev">$3,750</span>
-            <span class="res-label" id="r-label">a month in jobs you could be booking</span>
-            <span class="res-sub" id="r-year">About $45,000 a year</span>
-          </div>
-          <div class="res-row">
-            <div><span class="res-num" id="r-jobs">10</span><span class="res-label">extra jobs a month</span></div>
-            <div><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
-          </div>
-        </div>
+              <div class="big">
+                <span class="res-num" id="r-rev">$3,750</span>
+                <span class="res-label" id="r-label">a month in jobs you could be booking</span>
+                <span class="res-sub" id="r-year">About $45,000 a year</span>
+              </div>
+              <div class="res-row">
+                <div><span class="res-num" id="r-jobs">10</span><span class="res-label">extra jobs a month</span></div>
+                <div><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
+              </div>
+            </div>
           </div>
           <p class="sr-only" role="status" id="r-say"></p>
         </div>
@@ -689,9 +696,18 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       </ul>
       <div class="actions">
         <a class="btn btn-lamp" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
-        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
+        <a class="btn btn-line" data-link="book" href="https://cal.com/team-lkzkkl/meeting">Book a 15-minute call</a>
       </div>
       <p class="who-note">You'll work with one of our representatives. On one quick call, they'll learn how your shop runs, set up your receptionist, and help you turn on call forwarding.</p>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Book a 15-minute call</h2>
+      <p class="intro">Pick a time that works. We'll learn how your shop runs and answer your questions.</p>
+      <div class="book-cal" id="cal-inline"></div>
+      <p class="book-alt">Calendar not loading? <a href="https://cal.com/team-lkzkkl/meeting" target="_blank" rel="noopener">Open it in a new tab</a> or email <a href="mailto:callventswork@gmail.com">callventswork@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -714,8 +730,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 
   <section class="final dark">
     <div class="wrap">
-      <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
-        
+      <svg class="fan" data-fan viewBox="0 0 32 32" aria-hidden="true">
         <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
         <g class="pop"><g class="blades" fill="#F3B65B">
           <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
@@ -729,7 +744,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       <p data-with-phone hidden>Call the demo line and try to trip it up. Ask about pricing, give it an address outside the service area, or tell it you smell gas.</p>
       <div class="actions">
         <a class="btn btn-lamp" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
-        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
+        <a class="btn btn-line" data-link="book" href="https://cal.com/team-lkzkkl/meeting">Book a 15-minute call</a>
       </div>
       <p class="small" data-without-phone>No card needed. Your phone keeps ringing like it does now.</p>
       <p class="small" data-with-phone hidden>The demo line can't send help. In a real emergency, call 911.</p>
@@ -772,9 +787,9 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 <a class="btn btn-lamp callbar" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
 
 <script>
-/* Phone and booking links. Without them, buttons keep their email links. */
+/* Phone links. Without a number, buttons keep their email links. */
 (() => {
-  const { phone, phoneShown, booking } = window.CALLVENTS || {};
+  const { phone, phoneShown } = window.CALLVENTS || {};
   const each = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
   if (phone) {
     const shown = phoneShown || phone;
@@ -783,7 +798,37 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
     each('[data-with-phone]', el => { el.hidden = false; });
     each('[data-without-phone]', el => { el.hidden = true; });
   }
-  if (booking) each('[data-link=book]', a => { a.href = booking; });
+})();
+
+/* Booking calendar: buttons scroll to it, and it loads shortly before it comes into view */
+(() => {
+  const { booking } = window.CALLVENTS || {};
+  const section = document.getElementById('book');
+  if (!booking || !section) return;
+  const calLink = booking.replace(/^https?:\/\/(app\.)?cal\.com\//, '');
+  let loaded = false;
+
+  document.querySelectorAll('[data-link=book]').forEach(a => { a.href = '#book'; });
+  section.querySelector('.book-alt a').href = booking;
+
+  function loadCal() {
+    if (loaded) return;
+    loaded = true;
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "callvents", { origin: "https://app.cal.com" });
+    Cal.ns.callvents("inline", {
+      elementOrSelector: "#cal-inline",
+      calLink: calLink,
+      config: { layout: "month_view", theme: "light" }
+    });
+    Cal.ns.callvents("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+  }
+
+  if (!('IntersectionObserver' in window)) { loadCal(); return; }
+  const near = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { loadCal(); near.disconnect(); }
+  }, { rootMargin: '800px 0px' });
+  near.observe(section);
 })();
 
 /* Animated logo: blades speed up, coast down, and stop in the logo's normal position */
@@ -1063,10 +1108,10 @@ const fans = new Map();
   still.addEventListener('change', setup);
 })();
 
-/* Mobile call bar: hidden while the hero, sliders, or final section is on screen */
+/* Mobile call bar: hidden while the hero, sliders, calendar, or final section is on screen */
 (() => {
   const bar = document.querySelector('.callbar');
-  const zones = [...document.querySelectorAll('.hero, .runway, .final')];
+  const zones = [...document.querySelectorAll('.hero, .runway, .book, .final')];
   if (!bar || !('IntersectionObserver' in window)) return;
   const visible = new Set(zones);
   const io = new IntersectionObserver(entries => {
