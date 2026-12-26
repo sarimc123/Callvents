@@ -1,25 +1,36 @@
 <!DOCTYPE html>
 <!--
-  BEFORE LAUNCH: find and replace these across the file
-  +10000000000        demo number, digits only
-  (000) 000-0000      demo number, as shown to visitors
-  YOUR-USERNAME       Cal.com username
-  hello@example.com   business email
-  YOUR-DOMAIN.com     your domain
+  CallVents landing page, v5
+
+  STILL NEEDED BEFORE LAUNCH
+  1. Demo phone number and booking link: fill in the SETTINGS block just below.
+     Until then, every button opens an email to callventswork@gmail.com.
+  2. Your domain: uncomment the canonical and og:url lines once you own one.
+  3. Privacy and terms pages: add them, then uncomment the footer links.
+  4. A monthly price, if you want one shown. See "What happens after 14 days?"
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* SETTINGS: leave a value as "" until it's real. */
+window.CALLVENTS = {
+  phone: "",       // digits with country code, like "+1XXXXXXXXXX". Also fills in the footer
+  phoneShown: "",  // the same number as visitors should read it
+  booking: ""      // full booking link, like "https://cal.com/your-name/15min"
+};
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CallVents | AI receptionist for HVAC shops</title>
-<meta name="description" content="CallVents answers the calls your HVAC shop misses, books the job, and sends you the details within a minute. Try it free for 14 days.">
+<meta name="description" content="CallVents answers the calls your HVAC shop misses, takes the booking, and sends you the details within a minute. Try it free for 14 days.">
+<!-- Uncomment when you have a domain:
 <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/"> -->
 <meta name="theme-color" content="#13233A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CallVents">
-<meta property="og:title" content="When your HVAC shop can't pick up, CallVents does.">
-<meta property="og:description" content="Answers missed calls, books the job, and sends you the details within a minute. Free for 14 days.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:title" content="When your HVAC shop can't pick up, CallVents will.">
+<meta property="og:description" content="Answers missed calls, takes the booking, and sends you the details within a minute. Free for 14 days.">
 <!-- Add a 1200x630 image, then uncomment:
 <meta property="og:image" content="https://YOUR-DOMAIN.com/og.png">
 <meta name="twitter:card" content="summary_large_image"> -->
@@ -28,10 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://YOUR-DOMAIN.com/#org","name":"CallVents","url":"https://YOUR-DOMAIN.com/","email":"hello@example.com","telephone":"+10000000000"},
-{"@type":"Service","name":"CallVents AI receptionist","serviceType":"AI phone answering for HVAC companies","provider":{"@id":"https://YOUR-DOMAIN.com/#org"},"areaServed":"US","audience":{"@type":"BusinessAudience","audienceType":"HVAC companies"}}
-]}
+{"@context":"https://schema.org","@type":"Service","name":"CallVents AI receptionist","serviceType":"AI phone answering for HVAC companies","areaServed":"US","provider":{"@type":"Organization","name":"CallVents","email":"callventswork@gmail.com"},"audience":{"@type":"BusinessAudience","audienceType":"HVAC companies"}}
 </script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -88,20 +96,41 @@ section{padding-block:clamp(72px,9vw,120px)}
 .hero{position:relative;overflow:hidden;padding-bottom:calc(var(--street) + 56px)}
 .nav{display:flex;align-items:center;gap:32px;height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em;margin-right:auto}
-.logo svg{width:26px;height:26px}
+.logo{gap:13px}
+.logo .fan{width:32px;height:32px}
+.logo-word span{display:inline-block}
+
+/* Animated logo. The script at the bottom turns the blades. */
+.fan{overflow:visible;flex:none;color:var(--moon)}
+.waves path{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .logo .ring{stroke-dasharray:1;animation:draw 700ms var(--ease) both}
+  .js .logo .pop{transform-origin:16px 16px;animation:pop 600ms 250ms cubic-bezier(.34,1.56,.64,1) both}
+  .js .logo-word span{animation:blow 560ms var(--ease) both;animation-delay:calc(650ms + var(--i)*45ms)}
+  .fan.ringing{animation:shake 550ms linear 2}
+  .fan.ringing .waves path{animation:wave 550ms ease-out 2}
+  .fan.ringing .waves path+path{animation-delay:110ms}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+@keyframes blow{from{opacity:0;transform:translateX(-16px) skewX(14deg);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shake{0%,70%,100%{transform:none}10%,30%,50%{transform:rotate(-9deg)}20%,40%,60%{transform:rotate(9deg)}}
+@keyframes wave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 .nav-links{display:flex;gap:26px;font-size:.94rem;font-weight:500}
 .nav-links a{text-decoration:none;color:var(--dusk);padding-block:8px;transition:color 150ms ease}
 .nav-links a:hover{color:var(--moon)}
-.nav-call{font-weight:600;font-size:.92rem;text-decoration:none;padding:9px 16px;border:1.5px solid rgba(232,238,246,.35);border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:border-color 150ms ease}
+.nav-call{font-weight:600;font-size:.92rem;text-decoration:none;padding:9px 16px;border:1.5px solid rgba(232,238,246,.35);border-radius:999px;white-space:nowrap;transition:border-color 150ms ease}
 .nav-call:hover{border-color:var(--moon)}
-.nav-call span{color:var(--haze);margin-right:6px}
+[hidden]{display:none!important}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center;padding-top:clamp(24px,3.6vw,52px)}
 .lead{margin-top:22px;font-size:1.18rem;color:var(--dusk);max-width:46ch}
 .fine{margin-top:16px;font-size:.92rem;color:var(--haze)}
 
 /* Call demo */
 .call{background:var(--night-2);border:1px solid var(--night-line);border-radius:18px;padding:20px 22px 22px;box-shadow:0 40px 80px -40px rgba(4,10,22,.7)}
-.call-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.call-top{display:flex;align-items:center;gap:18px}
+.call-top .fan{width:40px;height:40px;margin-left:6px}
+.call-top .timer{margin-left:auto;align-self:flex-start}
 .call-top b{display:block;font-size:1rem}
 .call-top small{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--haze);margin-top:2px}
 .call-top small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lamp)}
@@ -120,7 +149,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .ai .who{color:var(--lamp)}
 .sent{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:12px;padding:14px 16px;transform-origin:50% 100%}
 .sent-head{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;margin-bottom:8px}
-.sent-head span{color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sent-head span{color:var(--slate);white-space:nowrap}
 .sent dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:.92rem}
 .sent dt{color:var(--slate)}
 .sent dd{font-weight:600}
@@ -128,17 +157,6 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .demo-ready .line{opacity:0;transform:translateY(6px)}
 .demo-ready .sent{opacity:0;transform:scale(.96)}
 .demo-ready .line.on,.demo-ready .sent.on{opacity:1;transform:none;transition:opacity 260ms var(--ease),transform 260ms var(--ease)}
-
-/* Missed calls */
-.missed{padding-block:clamp(64px,7.5vw,100px)}
-.missed-grid{display:grid;grid-template-columns:1fr minmax(0,440px);gap:64px;align-items:center}
-.missed h2{max-width:17ch}
-.log{border-top:2px solid var(--ink)}
-.log div{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule);font-size:1.15rem}
-.log svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.log b{margin-right:auto}
-.log span{color:var(--slate);font-size:1rem;font-variant-numeric:tabular-nums}
-.log .miss b,.log .miss svg{color:var(--alarm)}
 
 /* What happens to a missed call */
 .flow{border-top:1px solid var(--rule)}
@@ -150,36 +168,61 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .track p{color:var(--slate)}
 
 /* Calculator */
-.calc{border-top:1px solid var(--rule)}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:stretch}
+.story{position:relative;padding-block:clamp(64px,7.5vw,100px)}
+#savings{position:absolute;top:0}
+.heads h2,.heads .h2{max-width:24ch}
+.heads .h2{font-weight:700;line-height:1.08;letter-spacing:-.03em;font-size:clamp(1.8rem,3.2vw,2.6rem);text-wrap:balance}
+.heads .mid,.pile{display:none}
+.heads>div:last-child{margin-top:44px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px;align-items:stretch}
+.story input[type=range]{touch-action:pan-y}
+
+/* Pinned version, switched on by the script */
+.pin{padding-top:0}
+.pin .runway{height:calc(100vh + var(--travel));height:calc(100svh + var(--travel))}
+.pin .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;overflow:clip}
+.pin .heads{display:grid}
+.pin .heads>div{grid-area:1/1;margin:0;will-change:opacity,transform}
+.pin .heads .mid{display:block}
+.pin .swap{position:relative}
+.pin .pile{display:block;list-style:none;padding:0;position:absolute;inset:0;pointer-events:none}
+.pile li{position:absolute;inset:0 0 auto;height:36px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border:1px solid var(--rule);border-radius:10px;font-size:.98rem;line-height:20px;box-shadow:0 -3px 10px -4px rgba(20,33,58,.16);opacity:0;will-change:opacity,transform}
+.pile svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--alarm);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pile b{color:var(--alarm);margin-right:auto}
+.pile span{color:var(--slate);font-size:.9rem}
 .field{padding:22px 0;border-bottom:1px solid var(--rule)}
 .field:first-child{border-top:2px solid var(--ink)}
 .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .field label{font-weight:700}
-.field output{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.field output{font-weight:700;font-size:1.1rem}
 .field input{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin-top:8px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--rule) var(--p,50%)) center/100% 6px no-repeat;cursor:pointer}
 .field input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink);transition:transform 150ms ease}
 .field input:active::-webkit-slider-thumb{transform:scale(1.1)}
 .field input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink)}
 .field input::-moz-range-track{background:transparent}
 .results{border-radius:18px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.res-num{display:block;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.05}
+.res-num{display:block;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.05}
 .big .res-num{color:var(--lamp);font-size:clamp(2.6rem,5vw,3.8rem)}
 .res-label{display:block;margin-top:6px;color:var(--dusk);line-height:1.45}
-.res-sub{display:block;margin-top:4px;font-size:.92rem;color:var(--haze);font-variant-numeric:tabular-nums}
+.res-sub{display:block;margin-top:4px;font-size:.92rem;color:var(--haze)}
 .res-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--night-line);padding-top:24px}
 .calc-note{margin-top:20px;font-size:.9rem;color:var(--slate);max-width:80ch}
 
-/* Handling */
+/* Everyday and urgent calls */
 .handles{border-top:1px solid var(--rule)}
-.row{padding:28px 0;border-bottom:1px solid var(--rule)}
-.row:first-child{border-top:2px solid var(--ink)}
-.row:last-child{border-bottom:0;padding-bottom:0}
-.row p{margin-top:10px;color:var(--slate)}
-.row-alarm h3{color:var(--alarm)}
-.em-list{margin-top:18px}
-.em-list div{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding:14px 0;border-top:1px solid var(--rule)}
-.em-list dt{font-weight:700}
+.handles h2{max-width:none}
+.handles h2 span{display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.card{background:#fff;border-radius:18px;padding:30px 32px 12px}
+.card h3{display:flex;align-items:center;gap:14px;font-size:1.4rem;margin-bottom:20px}
+.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--lamp);color:var(--night);flex:none}
+.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.urgent-card h3{color:var(--alarm)}
+.urgent-card .icon{background:var(--alarm);color:#fff}
+.card dl div{padding:16px 0;border-top:1px solid var(--rule)}
+.card dt{font-weight:700}
+.card dd{color:var(--slate)}
+.soon{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:.8rem;font-weight:700;white-space:nowrap}
 
 /* Google ads band */
 .lsa{padding-block:64px}
@@ -187,14 +230,15 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 .lsa h2{font-size:clamp(1.4rem,2.6vw,2rem);max-width:none}
 .lsa p{color:var(--dusk);margin-top:10px}
 
+.soon{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--lamp);color:var(--night);font-size:.8rem;letter-spacing:0;vertical-align:2px;white-space:nowrap}
+
 /* Trial */
-.terms{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--rule)}
-.terms div{padding:22px 32px 22px 0;border-bottom:1px solid var(--rule)}
-.terms div:nth-child(even){padding:22px 0 22px 32px;border-left:1px solid var(--rule)}
-.terms dt{font-weight:700}
-.terms dd{margin-top:4px;color:var(--slate)}
-.who-note{margin-top:32px;color:var(--slate)}
-.who-note b{color:var(--ink)}
+.trial{border-top:1px solid var(--rule)}
+.checks{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 40px}
+.checks li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.1rem}
+.checks svg{width:28px;height:28px;flex:none;border-radius:50%;background:var(--lamp);padding:6px;fill:none;stroke:var(--night);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.trial .actions{margin-top:40px}
+.who-note{margin-top:22px;color:var(--slate)}
 
 /* FAQ */
 .faq{border-top:1px solid var(--rule)}
@@ -215,40 +259,50 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 }
 
 /* Final + footer */
-.final{position:relative;overflow:hidden;padding-bottom:calc(var(--street) + 64px)}
-.final h2{max-width:18ch}
-.final p{margin-top:16px;color:var(--dusk);font-size:1.1rem}
-.bignum{display:inline-block;margin-top:28px;font-weight:700;letter-spacing:-.035em;font-size:clamp(2.1rem,7vw,4.6rem);line-height:1.05;color:var(--lamp);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bignum:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
-.final .actions{margin-top:28px}
-.foot{background:var(--ground);color:var(--haze);font-size:.9rem;padding-block:36px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
-.foot strong{color:var(--moon);font-size:1.05rem;letter-spacing:-.02em}
-.foot p{max-width:56ch;margin-top:4px}
+.final{position:relative;overflow:hidden;text-align:center;padding-bottom:calc(var(--street) + 72px)}
+.final .fan{width:92px;height:92px;margin:0 auto 32px}
+.final h2{max-width:none;font-size:clamp(1.95rem,4.6vw,3.5rem)}
+.final h2 span{display:block;color:var(--lamp)}
+.final p{margin:20px auto 0;color:var(--dusk);font-size:1.15rem}
+.final .actions{justify-content:center;margin-top:30px}
+.final .small{margin-top:18px;font-size:.92rem;color:var(--haze)}
+.foot{background:var(--ground);color:var(--haze);font-size:.92rem;padding-block:52px}
+.foot .wrap{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:32px 56px}
+.foot h2{font-size:1.05rem;line-height:1.4;letter-spacing:-.02em;color:var(--moon);margin-bottom:8px}
+.foot p+p{margin-top:10px}
+.foot dt{font-size:.82rem}
+.foot dd{color:var(--moon);font-size:1.02rem}
+.foot dd+dt{margin-top:12px}
+.foot .fine-print{font-size:.86rem}
 .foot a{text-underline-offset:3px}
 .foot a:hover{color:var(--moon)}
 
 .callbar{display:none}
 
 @media (max-width:960px){
+  .checks{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:56px}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+  .foot .notes{grid-column:1/-1}
   .nav-links{display:none}
-  .hero-grid,.missed-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
   .call{width:100%;max-width:540px}
-  .missed-grid{gap:32px}
   .track{grid-template-columns:1fr 1fr;row-gap:56px;border-top:0}
   .track li{border-top:2px solid var(--ink)}
-  .calc-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .story-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .story-grid .results{order:-1}
   .split{grid-template-columns:minmax(0,1fr);gap:28px}
   .split>h2{position:static}
 }
 @media (max-width:760px){
-  section,.missed{padding-block:56px}
+  section,.story{padding-block:56px}
+  .pin{padding-top:0}
   h1{font-size:2.15rem}
-  h2{font-size:1.7rem}
+  h2,.heads .h2{font-size:1.7rem}
   .wrap{padding-inline:20px}
   .intro{font-size:1rem;margin-top:12px}
   .nav{height:64px}
-  .nav-call{display:none}
+  .nav-call{padding:8px 14px}
+  .nav{gap:16px}
   .hero{padding-bottom:calc(var(--street) + 36px)}
   .hero-grid{padding-top:12px;gap:36px}
   .lead{font-size:1.05rem;margin-top:16px}
@@ -262,19 +316,30 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
   .who{font-size:.74rem}
   .sent{margin-top:14px;padding:12px 14px}
   .sent dl{font-size:.88rem}
-  .log div{padding:15px 0;font-size:1.05rem}
   .track{margin-top:40px}
-  .calc-grid{margin-top:28px;gap:24px}
-  .field{padding:16px 0}
-  .results{padding:24px;border-radius:16px}
-  .row{padding:22px 0}
+  .story-grid{margin-top:20px;gap:14px}
+  .pin .heads h2,.pin .heads .h2{font-size:1.5rem}
+  .pin .heads .intro{font-size:.95rem;line-height:1.45;margin-top:8px}
+  .pile li{height:30px;font-size:.88rem;padding:0 12px}
+  .field{padding:10px 0 4px}
+  .field input{height:44px;margin-top:0}
+  .results{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:16px 18px;border-radius:16px}
+  .big .res-num{font-size:clamp(1.9rem,9.4vw,2.5rem)}
+  .res-label{font-size:.9rem;line-height:1.35}
+  .res-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--night-line)}
+  .res-row .res-num{font-size:1.15rem}
+  .res-row .res-label{font-size:.78rem;margin-top:1px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
+  .card{padding:22px 20px 6px;border-radius:16px}
+  .card h3{font-size:1.25rem;margin-bottom:16px}
   .lsa{padding-block:48px}
   .lsa .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
-  .terms{grid-template-columns:minmax(0,1fr);margin-top:28px}
-  .terms div,.terms div:nth-child(even){padding:16px 0;border-left:0}
+  .checks{margin-top:28px}
+  .trial .actions{margin-top:30px}
   .faq summary{padding:18px 40px 18px 0;font-size:1rem}
   .final{padding-bottom:calc(var(--street) + 40px)}
-  .final p{font-size:1rem}
+  .final p{font-size:1.05rem}
+  .final .fan{width:76px;height:76px;margin-bottom:24px}
   .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:54px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35);transform:translateY(90px);visibility:hidden;transition:transform 300ms var(--ease),visibility 300ms}
   .callbar.show{transform:none;visibility:visible}
@@ -287,11 +352,11 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
   .track li:last-child{padding-bottom:0}
   .track li::before{top:-4px}
   .track li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:10px;width:2px;background:var(--rule)}
-  .em-list div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .checks,.foot .wrap{grid-template-columns:minmax(0,1fr)}
+  .checks{gap:14px}
 }
 @media (max-width:360px){
   .tab{font-size:.78rem}
-  .res-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -338,40 +403,57 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 <header class="hero dark" id="top">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="CallVents home">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/>
-        <g fill="#F3B65B">
+      <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
+        <g class="waves" fill="none" stroke="#F3B65B" stroke-width="1.8" stroke-linecap="round">
+          <path d="M33.2 7.7a19 19 0 0 1 0 16.6M-1.2 7.7a19 19 0 0 0 0 16.6"/>
+          <path d="M36.8 6a23 23 0 0 1 0 20M-4.8 6a23 23 0 0 0 0 20"/>
+        </g>
+        <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g class="pop"><g class="blades" fill="#F3B65B">
           <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
           <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
           <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
-        </g>
+        </g></g>
         <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
       </svg>
-      CallVents
+      <span class="logo-word" aria-hidden="true"><span style="--i:0">C</span><span style="--i:1">a</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">V</span><span style="--i:5">e</span><span style="--i:6">n</span><span style="--i:7">t</span><span style="--i:8">s</span></span>
     </a>
     <nav class="nav-links" aria-label="Page sections">
-      <a href="#how">How it works</a>
       <a href="#savings">Savings</a>
+      <a href="#how">How it works</a>
       <a href="#trial">Free trial</a>
       <a href="#questions">Questions</a>
     </nav>
-    <a class="nav-call" href="tel:+10000000000"><span>Demo line</span>(000) 000-0000</a>
+    <a class="nav-call" data-link="number" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start free trial</a>
   </div>
 
   <div class="wrap hero-grid">
     <div>
-      <h1>When your HVAC shop can't pick up, CallVents does.</h1>
-      <p class="lead">It answers after hours and while you're on a job, books the appointment, and sends you the details within a minute.</p>
+      <h1>When your HVAC shop can't pick&nbsp;up, CallVents will.</h1>
+      <p class="lead">After hours or out on a job, it answers your customers, takes the booking, and sends you the details within a minute.</p>
       <div class="actions">
-        <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
-        <a class="btn btn-line" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+        <a class="btn btn-lamp" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
+        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
       </div>
       <p class="fine">Free for 14 days. No card needed. Built only for HVAC shops.</p>
     </div>
 
     <div class="call" id="call" role="region" aria-label="Example calls answered by CallVents">
       <div class="call-top">
-        <div><b>Ridgeline Heating &amp; Air</b><small>Answered by CallVents</small></div>
+        <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
+        <g class="waves" fill="none" stroke="#F3B65B" stroke-width="1.8" stroke-linecap="round">
+          <path d="M33.2 7.7a19 19 0 0 1 0 16.6M-1.2 7.7a19 19 0 0 0 0 16.6"/>
+          <path d="M36.8 6a23 23 0 0 1 0 20M-4.8 6a23 23 0 0 0 0 20"/>
+        </g>
+        <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g class="pop"><g class="blades" fill="#F3B65B">
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
+        </g></g>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+        <div><b>Ridgeline Heating &amp; Air</b><small class="status">Answered by CallVents</small></div>
         <span class="timer" aria-hidden="true">00:00</span>
       </div>
 
@@ -385,13 +467,13 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       <div class="panels">
         <div class="panel active" role="tabpanel" id="p-heat" data-call="heat" data-end="52" aria-labelledby="t-heat">
           <ol class="lines">
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline! I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
             <li class="line"><span class="who">Caller</span><span>Our furnace quit and it's 19 degrees out.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>I'm sorry. What's your name and address?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Oh no, I'm so sorry! Let's get a technician out to you. What's your name and address?</span></li>
             <li class="line"><span class="who">Caller</span><span>Maria Lopez, 412 Oak Street.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks, Maria. Is anyone in the home elderly, or an infant?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Got it, 412 Oak Street. Is anyone there at risk in the cold, like a baby or an older adult?</span></li>
             <li class="line"><span class="who">Caller</span><span>No, just us.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>You're booked for tomorrow between 9 and 11 AM. You'll get a text confirmation shortly.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Glad to hear it. I've requested 9 to 11 AM tomorrow, and the shop will text to confirm. Stay warm, Maria!</span></li>
           </ol>
           <div class="sent">
             <div class="sent-head"><b>Sent to the owner</b><span>11:42 PM</span></div>
@@ -399,7 +481,8 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
               <dt>Name</dt><dd>Maria Lopez</dd>
               <dt>Issue</dt><dd>No heat, furnace quit</dd>
               <dt>Address</dt><dd>412 Oak St</dd>
-              <dt>Booked</dt><dd>Thu, 9 to 11 AM</dd>
+              <dt>Requested</dt><dd>Thu, 9 to 11 AM</dd>
+              <dt>Next step</dt><dd>Confirm the time</dd>
               <dt>Emergency</dt><dd>No</dd>
             </dl>
           </div>
@@ -407,12 +490,11 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 
         <div class="panel" role="tabpanel" id="p-gas" data-call="gas" data-end="31" aria-labelledby="t-gas">
           <ol class="lines">
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline! I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
             <li class="line"><span class="who">Caller</span><span>I smell gas in my basement.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>Please get everyone out of the house now. Once you're outside, call 911 or your gas company.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Get everyone out now, and don't touch any switches. Once you're outside, call 911 or your gas company.</span></li>
             <li class="line"><span class="who">Caller</span><span>Okay, we're heading out.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>Good. I'm connecting you to the owner.</span></li>
-            <li class="line"><span class="who">Owner</span><span>This is Mike. Is everyone outside?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Good. I'm hanging up so you can make that call. I'm alerting the owner right now.</span></li>
           </ol>
           <div class="sent urgent">
             <div class="sent-head"><b>Urgent alert to the owner</b><span>2:07 AM</span></div>
@@ -420,7 +502,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
               <dt>Phone</dt><dd>(614) 555-0142</dd>
               <dt>Issue</dt><dd>Gas smell, basement</dd>
               <dt>Told to</dt><dd>Leave, call 911 or gas company</dd>
-              <dt>Transfer</dt><dd>Answered by Mike</dd>
+              <dt>Next step</dt><dd>Call them back now</dd>
               <dt>Emergency</dt><dd class="yes">Yes</dd>
             </dl>
           </div>
@@ -428,11 +510,11 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 
         <div class="panel" role="tabpanel" id="p-price" data-call="price" data-end="38" aria-labelledby="t-price">
           <ol class="lines">
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline! I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
             <li class="line"><span class="who">Caller</span><span>What would a new furnace run me?</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>I don't have a price for that, so I won't guess. A diagnostic visit is $89, or the owner can call you.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Great question! It depends on your home, so I don't want to guess. We can start with an $89 diagnostic visit, or the owner can call you.</span></li>
             <li class="line"><span class="who">Caller</span><span>Have him call me. Tom Reyes, this number.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks, Tom. I'll pass that along now.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>You got it, Tom! I'm letting him know right now. Thanks so much for calling!</span></li>
           </ol>
           <div class="sent">
             <div class="sent-head"><b>Sent to the owner</b><span>7:15 PM</span></div>
@@ -448,10 +530,11 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 
         <div class="panel" role="tabpanel" id="p-area" data-call="area" data-end="34" aria-labelledby="t-area">
           <ol class="lines">
-            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline! I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
             <li class="line"><span class="who">Caller</span><span>Can someone service my heat pump? I'm at 88 Pine Road in Milford.</span></li>
-            <li class="line ai"><span class="who">CallVents</span><span>Milford is outside the area Ridgeline covers, so I can't book that. Should I pass your details to the owner anyway?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for checking with us! I'm sorry, Milford is just outside the area we cover. Want me to pass your details to the owner anyway?</span></li>
             <li class="line"><span class="who">Caller</span><span>No, that's okay. Thanks for telling me.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Of course! I hope you find someone great. Take care!</span></li>
           </ol>
           <div class="sent">
             <div class="sent-head"><b>Sent to the owner</b><span>12:31 PM</span></div>
@@ -480,158 +563,176 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 
 <main id="main">
 
-  <section class="missed">
-    <div class="wrap missed-grid">
-      <div>
-        <h2>About 2 of every 3 calls to HVAC companies never reach a person</h2>
-        <p class="intro">That counts every call, quick hang-ups included. Check last month's call log to see yours.</p>
-      </div>
-      <div class="log" aria-hidden="true">
-        <div class="miss">
-          <svg viewBox="0 0 24 24"><path d="M23 1l-6 6M17 1l6 6M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <b>Missed call</b><span>10:42 AM</span>
-        </div>
-        <div class="miss">
-          <svg viewBox="0 0 24 24"><path d="M23 1l-6 6M17 1l6 6M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <b>Missed call</b><span>1:15 PM</span>
-        </div>
-        <div>
-          <svg viewBox="0 0 24 24"><path d="M16 4l2.5 2.5L23 2M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <b>Answered</b><span>3:30 PM</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="flow" id="how">
-    <div class="wrap">
-      <h2>What happens to a call you miss</h2>
-      <p class="intro">Your main line works the same as today. CallVents only gets the calls that would have gone to voicemail.</p>
-      <ol class="track">
-        <li><strong>A customer calls your shop</strong><p>Your normal number. Nothing changes for them.</p></li>
-        <li><strong>Nobody picks up</strong><p>You're on a roof, on another call, or it's 11 PM.</p></li>
-        <li><strong>CallVents answers</strong><p>It books the job, answers questions, or transfers emergencies to you.</p></li>
-        <li><strong>You get the details</strong><p>Name, issue, address, and booked time, by text or email, within a minute.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="calc" id="savings">
-    <div class="wrap">
-      <h2>What your missed calls could be worth</h2>
-      <p class="intro">Set the numbers to match your shop. These are estimates, not promises.</p>
-      <div class="calc-grid">
-        <form onsubmit="return false">
+  <!-- As you scroll, missed calls pile up, the total climbs, and the pile turns into the
+       sliders. Without scripts, with reduced motion, or on very short screens, it's a plain
+       section with the sliders ready to use. -->
+  <section class="story">
+    <span id="savings"></span>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="missed-icon" viewBox="0 0 24 24"><path d="M23 1l-6 6M17 1l6 6M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol></svg>
+    <div class="runway">
+      <div class="stage">
+        <div class="wrap">
+          <div class="heads">
+            <div><h2>Nearly half of home service calls never reach a person</h2><p class="intro">Invoca's 2026 report found that only 52% get through, counting quick hang-ups.</p></div>
+            <div class="mid" aria-hidden="true"><p class="h2">Every missed call adds up</p><p class="intro">Here's one week at a shop that misses 12 calls.</p></div>
+            <div><h2>Now try it with your shop's numbers</h2><p class="intro">Drag the bars to match your shop. These are estimates, not promises.</p></div>
+          </div>
+          <div class="story-grid">
+            <div class="swap">
+              <ol class="pile" aria-hidden="true">
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 7:42 AM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 12:15 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Mon 6:03 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 10:42 AM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Tue 8:27 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 1:15 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Wed 11:42 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 8:50 AM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Thu 4:18 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Fri 2:31 PM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sat 9:36 AM</span></li>
+            <li><svg viewBox="0 0 24 24"><use href="#missed-icon"/></svg><b>Missed call</b><span>Sun 7:05 PM</span></li>
+              </ol>
+              <form onsubmit="return false">
           <div class="field">
             <div class="field-top"><label for="c-missed">Missed calls per week</label><output id="o-missed" for="c-missed">12</output></div>
-            <input type="range" id="c-missed" min="1" max="60" step="1" value="12">
+            <input type="range" style="--p:18.6%" id="c-missed" min="1" max="60" step="1" value="12">
           </div>
           <div class="field">
             <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">20%</output></div>
-            <input type="range" id="c-rate" min="5" max="80" step="5" value="20">
+            <input type="range" style="--p:20%" id="c-rate" min="5" max="80" step="5" value="20">
           </div>
           <div class="field">
-            <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$350</output></div>
-            <input type="range" id="c-value" min="100" max="2000" step="25" value="350">
+            <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$375</output></div>
+            <input type="range" style="--p:14.5%" id="c-value" min="100" max="2000" step="25" value="375">
           </div>
         </form>
-        <div class="results dark">
+            </div>
+            <div class="results dark">
           <div class="big">
-            <span class="res-num" id="r-rev">$3,500</span>
-            <span class="res-label">a month in jobs you could be booking</span>
-            <span class="res-sub" id="r-year">About $42,000 a year</span>
+            <span class="res-num" id="r-rev">$3,750</span>
+            <span class="res-label" id="r-label">a month in jobs you could be booking</span>
+            <span class="res-sub" id="r-year">About $45,000 a year</span>
           </div>
           <div class="res-row">
             <div><span class="res-num" id="r-jobs">10</span><span class="res-label">extra jobs a month</span></div>
             <div><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
           </div>
         </div>
+          </div>
+          <p class="sr-only" role="status" id="r-say"></p>
+        </div>
       </div>
-      <p class="sr-only" role="status" id="r-say"></p>
-      <p class="calc-note">Starting numbers come from Invoca's 2026 HVAC call data and Fixr's 2026 average repair cost. Time assumes about 5 minutes per callback.</p>
+    </div>
+    <div class="wrap"><p class="calc-note">The $375 job value is Fixr's 2026 average for an AC repair. The missed calls, booking rate, and 5 minutes per callback are our starting guesses, so use your own numbers.</p></div>
+  </section>
+
+  <section class="lsa dark">
+    <div class="wrap">
+      <div>
+        <h2>Paying for Google leads you never talk to?</h2>
+        <p>If you run Local Services Ads, Google now charges you for a missed call during your listed hours once the caller stays on past 20 seconds. Voicemail counts too. CallVents won't remove the charge, but it answers the caller you're paying for.</p>
+      </div>
+      <a class="btn btn-lamp" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
+    </div>
+  </section>
+
+  <section class="flow" id="how">
+    <div class="wrap">
+      <h2>What happens when you can't pick up</h2>
+      <p class="intro">Your main line works the same as today. CallVents only gets the calls that would have gone to voicemail.</p>
+      <ol class="track">
+        <li><strong>A customer calls your shop</strong><p>Your normal number. Nothing changes for them.</p></li>
+        <li><strong>Nobody picks up</strong><p>You're on a roof, on another call, or it's 11 PM.</p></li>
+        <li><strong>CallVents answers</strong><p>It takes the booking, answers questions, or gets an emergency to you.</p></li>
+        <li><strong>You get the details</strong><p>Name, issue, address, and requested time, by text or email, within a minute.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="handles">
-    <div class="wrap split">
-      <h2>It knows when to book and when to get you on the phone</h2>
-      <div>
-        <div class="row">
-          <h3>Booking the job</h3>
-          <p>Checks that the address is in your service area, finds an open slot on your calendar, and books it. If you'd rather approve each one yourself, it takes the request and you confirm.</p>
+    <div class="wrap">
+      <h2><span>Books the easy ones.</span> <span>Alerts you to the urgent ones.</span></h2>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M9 15l2 2 4-4"/></svg></span>Everyday calls</h3>
+          <dl>
+            <div><dt>Bookings</dt><dd>Sends you the request to confirm.</dd></div>
+            <div><dt>Questions</dt><dd>Answers only from the list you give it.</dd></div>
+            <!-- Not built yet. Remove the "Coming soon" tag once it works. -->
+            <div><dt>Your days off <span class="soon">Coming soon</span></dt><dd>Set it and forget it.</dd></div>
+          </dl>
         </div>
-        <div class="row">
-          <h3>Answering questions</h3>
-          <p>Uses a list you give it: hours, service area, what you work on, and only the prices you want shared. Anything it can't answer becomes a message for you.</p>
-        </div>
-        <div class="row row-alarm">
-          <h3>Emergencies skip the line</h3>
-          <p>Some calls can't wait for a callback. These are handled first, every time.</p>
-          <dl class="em-list">
-            <div><dt>Gas smell</dt><dd>Tells the caller to leave the house and call 911 or the gas company from outside, then transfers to you.</dd></div>
-            <div><dt>Carbon monoxide alarm</dt><dd>Tells them to get everyone outside and call 911, then transfers to you.</dd></div>
-            <div><dt>No heat, with elderly people or infants at home</dt><dd>Transfers to you right away.</dd></div>
-            <div><dt>Any emergency you don't pick up</dt><dd>Takes full details, tells the caller you'll call back, and sends you an urgent alert.</dd></div>
+        <div class="card urgent-card">
+          <h3><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 9.5v5M12 17.3v.1"/></svg></span>Urgent calls</h3>
+          <dl>
+            <div><dt>Gas or carbon monoxide</dt><dd>Gets them out, tells them to call 911, and alerts you.</dd></div>
+            <div><dt>No heat, someone at risk</dt><dd>Puts them through to you right away.</dd></div>
+            <div><dt>Can't answer?</dt><dd>You get an urgent alert with the details.</dd></div>
           </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="lsa dark">
-    <div class="wrap">
-      <div>
-        <h2>Running Google Local Services Ads?</h2>
-        <p>Google now charges you for a missed call during your listed hours once the caller stays on past 20 seconds. Voicemail counts too. CallVents won't remove the charge, but it answers the caller you're paying for.</p>
-      </div>
-      <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
-    </div>
-  </section>
-
   <section class="trial" id="trial">
     <div class="wrap">
       <h2>Try it free for 14 days</h2>
-      <p class="intro">The trial covers after-hours and overflow calls only. Your phone rings exactly like it does now.</p>
-      <dl class="terms">
-        <div><dt>Cost</dt><dd>Free for the full 14 days. No card needed.</dd></div>
-        <div><dt>Setup</dt><dd>One short call to go over your hours, service area, services, and who gets emergency transfers.</dd></div>
-        <div><dt>Call forwarding</dt><dd>We turn it on together for your phone carrier while we're on the call.</dd></div>
-        <div><dt>Bookings</dt><dd>Each one comes to you as a request, and you confirm it.</dd></div>
-        <div><dt>Weekly report</dt><dd>Calls caught, jobs booked, and estimated revenue saved.</dd></div>
-        <div><dt>Day 14</dt><dd>Keep it, or turn forwarding off. Nothing to cancel.</dd></div>
-      </dl>
+      <p class="intro">See what it catches before you pay a thing.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>No card needed</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>Keep your number</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>You confirm every booking</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>Weekly report of calls caught</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>We read every call summary</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>Nothing to cancel</li>
+      </ul>
       <div class="actions">
-        <a class="btn btn-lamp" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
-        <a class="btn btn-line" href="tel:+10000000000">Call the demo line</a>
+        <a class="btn btn-lamp" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
+        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
       </div>
-      <p class="who-note">You'll work directly with <b>Sarim, David, and Brady</b>. We set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
+      <p class="who-note">You'll work with one of our representatives. On one quick call, they'll learn how your shop runs, set up your receptionist, and help you turn on call forwarding.</p>
     </div>
   </section>
 
   <section class="faq" id="questions">
     <div class="wrap split">
-      <h2>Questions owners ask</h2>
+      <h2>Questions shop owners ask</h2>
       <div>
-        <details><summary>Will callers know it's AI?</summary><p>Yes. It tells them up front and lets them know the call may be recorded.</p></details>
-        <details><summary>What if it gets something wrong?</summary><p>During your trial we read every call summary and listen to anything unusual. Problems get fixed within 24 hours.</p></details>
-        <details><summary>Will it make up a price?</summary><p>It only shares prices you've put on its list. For anything else, it takes a message and you call back.</p></details>
-        <details><summary>Do I need a new phone number?</summary><p>No. You keep your number and forward only the calls you miss.</p></details>
-        <details><summary>Does it work with ServiceTitan, Housecall Pro, or Jobber?</summary><p>During the trial it sends booking requests you confirm, so it works no matter what you use. Connecting your system directly can come after.</p></details>
-        <details><summary>Does it replace my office staff?</summary><p>No. It only answers calls that would otherwise go to voicemail.</p></details>
-        <details><summary>What happens after 14 days?</summary><p>If it's booking jobs, we talk about a monthly plan. If not, you turn off forwarding and that's it.</p></details>
+        <details><summary>Will callers know it's AI?</summary><p>Yes, and we think that's the right way to do it. It says so right at the start, then gets straight to helping. It also lets them know the call may be recorded.</p></details>
+        <details><summary>What if it gets something wrong?</summary><p>We're right there with you. During your trial, we read every call summary ourselves and listen to anything that seems off. If something needs fixing, we'll fix it within 24 hours.</p></details>
+        <details><summary>What happens in an emergency?</summary><p>Safety comes first. For gas or a carbon monoxide alarm, it tells everyone to get outside and call 911, then alerts you right away. If someone has no heat and there's a baby or older adult at home, it puts them through to you. If you can't pick up, you'll get an urgent alert with all the details.</p></details>
+        <details><summary>Will it make up a price?</summary><p>No. It only shares the prices you've given it. If someone asks about anything else, it takes a friendly message so you can give them the right number yourself.</p></details>
+        <details><summary>Do I need a new phone number?</summary><p>Nope! Keep the number your customers already know. We'll help you forward just the calls you can't get to.</p></details>
+        <details><summary>How does setup work?</summary><p>It's one short call, and we do it together. We'll go over your hours, service area, services, and who should get emergency calls. Then we'll walk you through call forwarding before we hang up.</p></details>
+        <details><summary>Does it work with ServiceTitan, Housecall Pro, or Jobber?</summary><p>You can keep using whatever you use now. During the trial, we send you each booking request and you add it to your system. If you'd like them connected directly later, we'll talk it through with you.</p></details>
+        <details><summary>Does it replace my office staff?</summary><p>Not at all. Your team knows your customers best. CallVents just backs them up when they're on another call, at lunch, or home for the night.</p></details>
+        <details><summary>What happens after 14 days?</summary><p>That's up to you. If it's bringing in jobs, we'll find a monthly plan that fits. If it's not for you, we'll help you turn off forwarding, no hard feelings.</p></details>
       </div>
     </div>
   </section>
 
   <section class="final dark">
     <div class="wrap">
-      <h2>Someone's furnace will quit tonight. Who picks up?</h2>
-      <p>Call the demo line and try to trip it up. Ask about pricing, give it an address outside the service area, or tell it you smell gas.</p>
-      <a class="bignum" href="tel:+10000000000" aria-label="Call the demo line, (000) 000-0000">(000) 000-0000</a>
+      <svg class="fan " data-fan viewBox="0 0 32 32" aria-hidden="true">
+        
+        <circle class="ring" cx="16" cy="16" r="14.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g class="pop"><g class="blades" fill="#F3B65B">
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(120 16 16)"/>
+          <path d="M16 16C14 10 15 5 19 4c2 4 0 8-3 12z" transform="rotate(240 16 16)"/>
+        </g></g>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      <h2>Someone's furnace will quit tonight. <span>Who picks up?</span></h2>
+      <p data-without-phone>Try CallVents free for 14 days. We'll set it up together.</p>
+      <p data-with-phone hidden>Call the demo line and try to trip it up. Ask about pricing, give it an address outside the service area, or tell it you smell gas.</p>
       <div class="actions">
-        <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
-        <a class="btn btn-line" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+        <a class="btn btn-lamp" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
+        <a class="btn btn-line" data-link="book" href="mailto:callventswork@gmail.com?subject=Book%20a%2015-minute%20call">Book a 15-minute call</a>
       </div>
+      <p class="small" data-without-phone>No card needed. Your phone keeps ringing like it does now.</p>
+      <p class="small" data-with-phone hidden>The demo line can't send help. In a real emergency, call 911.</p>
     </div>
     <svg class="street" viewBox="0 70 1440 130" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
       <use href="#street" width="1440" height="200"/>
@@ -644,23 +745,108 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
 <footer class="foot">
   <div class="wrap">
     <div>
-      <strong>CallVents</strong>
-      <p>AI receptionist for HVAC shops.</p>
-      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      <h2>CallVents</h2>
+      <p>The AI receptionist for HVAC shops.</p>
+      <p>© <span id="yr">2026</span> CallVents</p>
       <!-- Add once the pages exist:
       <p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></p> -->
     </div>
     <div>
-      <p>Calls handled by CallVents are recorded and used only to serve the business that receives them. The calls shown above are examples.</p>
-      <p>Sources: <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026">Invoca 2026 home services benchmarks</a>, <a href="https://www.fixr.com/articles/hvac-service-how-much-does-hvac-repair-cost">Fixr 2026 HVAC repair costs</a>, <a href="https://support.google.com/localservices/answer/7195435?hl=en">Google Local Services Help</a>.</p>
-      <p>© <span id="yr">2026</span> CallVents</p>
+      <h2>Contact us</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:callventswork@gmail.com">callventswork@gmail.com</a></dd>
+        <dt>Phone</dt>
+        <dd data-without-phone>Coming soon</dd>
+        <dd data-with-phone hidden><a data-link="number" href="#top"></a></dd>
+      </dl>
+    </div>
+    <div class="notes">
+      <h2>Good to know</h2>
+      <p class="fine-print">Calls handled by CallVents are recorded and used only to serve the business that receives them. The calls shown above are examples.</p>
+      <p class="fine-print">Sources: <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026">Invoca 2026 home services benchmarks</a>, <a href="https://www.fixr.com/articles/hvac-service-how-much-does-hvac-repair-cost">Fixr 2026 HVAC repair costs</a>, <a href="https://support.google.com/localservices/answer/7195435?hl=en">Google Local Services Help</a>.</p>
     </div>
   </div>
 </footer>
 
-<a class="btn btn-lamp callbar" href="tel:+10000000000">Call the demo line</a>
+<a class="btn btn-lamp callbar" data-link="call" href="mailto:callventswork@gmail.com?subject=CallVents%20free%20trial">Start your free trial</a>
 
 <script>
+/* Phone and booking links. Without them, buttons keep their email links. */
+(() => {
+  const { phone, phoneShown, booking } = window.CALLVENTS || {};
+  const each = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+  if (phone) {
+    const shown = phoneShown || phone;
+    each('[data-link=call]', a => { a.href = 'tel:' + phone; a.textContent = 'Call the demo line'; });
+    each('[data-link=number]', a => { a.href = 'tel:' + phone; a.textContent = shown; a.setAttribute('aria-label', 'Call the demo line, ' + shown); });
+    each('[data-with-phone]', el => { el.hidden = false; });
+    each('[data-without-phone]', el => { el.hidden = true; });
+  }
+  if (booking) each('[data-link=book]', a => { a.href = booking; });
+})();
+
+/* Animated logo: blades speed up, coast down, and stop in the logo's normal position */
+const fans = new Map();
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-fan]').forEach(svg => {
+    const blades = svg.querySelector('.blades');
+    let angle = 0, speed = 0, target = 0, stopAt = null, prev = 0, frame = 0, timer = 0;
+
+    function turn(now) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (target) {
+        speed += (target - speed) * (1 - Math.exp(-dt * 2.5));
+      } else if (stopAt === null) {
+        speed *= Math.exp(-dt * 1.1);
+        if (speed < 70) stopAt = Math.ceil((angle + 45) / 120) * 120;
+      } else {
+        speed = Math.min(speed, (stopAt - angle) * 1.5 + 3);
+      }
+      angle += speed * dt;
+      if (stopAt !== null && angle >= stopAt - 0.2) {
+        angle = speed = 0; stopAt = null; frame = 0;
+        blades.removeAttribute('transform');
+        return;
+      }
+      blades.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 16 16)');
+      frame = requestAnimationFrame(turn);
+    }
+
+    fans.set(svg, {
+      spin(degreesPerSecond, ms) {
+        if (still) return;
+        clearTimeout(timer);
+        target = degreesPerSecond; stopAt = null;
+        if (!frame) { prev = performance.now(); frame = requestAnimationFrame(turn); }
+        if (ms) timer = setTimeout(() => this.stop(), ms);
+      },
+      stop() { clearTimeout(timer); target = 0; },
+      ring() {
+        svg.classList.remove('ringing');
+        svg.getBoundingClientRect();
+        svg.classList.add('ringing');
+      }
+    });
+  });
+
+  /* Header: spins up and blows the name into place, then spins again on hover */
+  const logo = document.querySelector('.logo');
+  const head = fans.get(logo.querySelector('.fan'));
+  head.spin(900, 1900);
+  logo.addEventListener('pointerenter', () => { head.ring(); head.spin(900); });
+  logo.addEventListener('pointerleave', () => head.stop());
+
+  /* Large fan at the end of the page */
+  const bigSvg = document.querySelector('.final .fan'), big = fans.get(bigSvg);
+  bigSvg.addEventListener('pointerenter', () => big.spin(700, 2500));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => e.isIntersecting ? big.spin(420, 3000) : big.stop(), { threshold: 0.4 }).observe(bigSvg);
+  }
+})();
+
 /* Example calls */
 (() => {
   const card = document.getElementById('call');
@@ -669,6 +855,9 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
   const panels = [...card.querySelectorAll('.panel')];
   const panes = [...document.querySelectorAll('.pane')];
   const timer = card.querySelector('.timer');
+  const status = card.querySelector('.status');
+  const fan = fans.get(card.querySelector('.fan'));
+  const RING = 1200;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   let waits = [], tick = null, started = false;
@@ -688,17 +877,25 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
       return;
     }
 
-    let t = 300, last = 0;
+    /* It rings, CallVents picks up, and the fan turns until the call ends */
+    timer.textContent = '00:00';
+    status.textContent = 'Incoming call';
+    fan.stop();
+    fan.ring();
+    waits.push(setTimeout(() => { status.textContent = 'Answered by CallVents'; fan.spin(480); }, RING));
+
+    let t = RING + 200, last = 0;
     steps.forEach(step => {
       waits.push(setTimeout(() => step.classList.add('on'), t));
       last = t;
       t += 380 + step.textContent.length * 7;
     });
 
-    const start = performance.now();
-    timer.textContent = '00:00';
+    waits.push(setTimeout(() => fan.stop(), last));
+
+    const start = performance.now() + RING;
     tick = setInterval(() => {
-      const done = Math.min(1, (performance.now() - start) / last);
+      const done = Math.max(0, Math.min(1, (performance.now() - start) / (last - RING)));
       timer.textContent = fmt(end * done);
       if (done === 1) clearInterval(tick);
     }, 100);
@@ -744,7 +941,7 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
   if (!missed) return;
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
-  let say;
+  let say, part = 1;
 
   function update() {
     const calls = +missed.value * 52 / 12;
@@ -755,10 +952,10 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
     $('o-value').textContent = money(value.value);
     rate.setAttribute('aria-valuetext', rate.value + '%');
     value.setAttribute('aria-valuetext', money(value.value));
-    $('r-jobs').textContent = jobs;
-    $('r-rev').textContent = money(revenue);
-    $('r-year').textContent = 'About ' + money(revenue * 12) + ' a year';
-    $('r-hours').textContent = (calls * 5 / 60).toFixed(1) + ' hrs';
+    $('r-jobs').textContent = Math.round(jobs * part);
+    $('r-rev').textContent = money(revenue * part);
+    $('r-year').textContent = 'About ' + money(revenue * 12 * part) + ' a year';
+    $('r-hours').textContent = (calls * 5 / 60 * part).toFixed(1) + ' hrs';
     [missed, rate, value].forEach(fill);
     return money(revenue) + ' a month from ' + jobs + ' extra jobs';
   }
@@ -769,12 +966,107 @@ html:not(.js) .tabs,html:not(.js) .timer{display:none}
     say = setTimeout(() => { $('r-say').textContent = text; }, 700);
   }));
   update();
+
+  /* Scroll story */
+  const story = document.querySelector('.story'), runway = story.querySelector('.runway'), stage = story.querySelector('.stage');
+  const inner = stage.querySelector('.wrap'), swap = story.querySelector('.swap'), form = swap.querySelector('form');
+  const pile = [...story.querySelectorAll('.pile li')], fields = [...form.querySelectorAll('.field')];
+  const heads = [...story.querySelectorAll('.heads > div')], anchor = $('savings'), label = $('r-label');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const doneLabel = label.textContent;
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const ease = n => 1 - Math.pow(1 - n, 3);
+  const N = pile.length, READY = 0.93;
+  let pinned = false, travel = 0, lead = 0, shown = 0, frame = 0, prev = 0, pileH = 0, cardH = 0, tracks = [];
+
+  function setup() {
+    travel = innerWidth > 760 ? 1300 : 950;
+    story.style.setProperty('--travel', travel + 'px');
+    story.classList.add('pin');
+    pinned = !still.matches && CSS.supports('position', 'sticky') && inner.offsetHeight + 28 <= stage.clientHeight;
+    story.classList.toggle('pin', pinned);
+    if (!pinned) {
+      [...heads, ...fields, form].forEach(el => el.removeAttribute('style'));
+      anchor.style.top = Math.max(0, heads[2].getBoundingClientRect().top - story.getBoundingClientRect().top - 24) + 'px';
+      part = 1; label.textContent = doneLabel; update();
+      return;
+    }
+    lead = stage.clientHeight * 0.4;   /* the first calls land just before the section pins */
+    fields.forEach(f => { f.style.transform = 'none'; });   /* measure where the sliders rest */
+    pileH = swap.clientHeight;
+    const top = swap.getBoundingClientRect().top;
+    cardH = pile[0].offsetHeight;
+    tracks = fields.map(f => { const box = f.querySelector('input').getBoundingClientRect(); return box.top - top + box.height / 2; });
+    anchor.style.top = (READY * (travel + lead) - lead) + 'px';
+    shown = progress();
+    draw(shown);
+  }
+
+  const progress = () => clamp((lead - runway.getBoundingClientRect().top) / (travel + lead));
+
+  function draw(p) {
+    const landed = clamp(p / 0.62) * N;          /* calls on the pile */
+    const morph = clamp((p - 0.68) / 0.2);       /* pile turning into sliders */
+    const gap = Math.min(cardH + 8, (pileH - cardH) / Math.max(1, landed - 1));
+
+    pile.forEach((li, i) => {
+      const inn = ease(clamp(landed - i)), out = clamp(morph * 1.5 - (i % 4) * 0.08);
+      const tilt = ((i * 7) % 5 - 2) * 0.45, side = ((i * 5) % 7 - 3) * 1.3;
+      const y = i * gap + (1 - inn) * 70;
+      const target = tracks[i % 3] - cardH / 2;
+      li.style.opacity = inn * (1 - clamp(out * 1.25 - 0.25));
+      li.style.transform = 'translate(' + side * (1 - out) + 'px,' + (y + (target - y) * ease(out)) + 'px) rotate(' + tilt * (1 - out) + 'deg) scaleY(' + (1 - 0.82 * ease(out)) + ')';
+    });
+
+    fields.forEach((f, i) => {
+      const on = clamp(morph * 2 - 0.7 - i * 0.12);
+      f.style.opacity = on;
+      f.style.transform = 'translateY(' + (1 - ease(on)) * 14 + 'px)';
+    });
+    form.style.pointerEvents = morph > 0.8 ? '' : 'none';
+
+    const toMid = clamp((landed - 3.2) / 0.8), midIn = clamp((landed - 4) / 0.8);
+    const midOut = clamp(morph / 0.35), lastIn = clamp((morph - 0.35) / 0.4);
+    [[1 - toMid, -toMid], [midIn * (1 - midOut), 1 - midIn - midOut], [lastIn, 1 - lastIn]].forEach(([o, y], i) => {
+      heads[i].style.opacity = o;
+      heads[i].style.transform = 'translateY(' + y * 14 + 'px)';
+    });
+
+    part = landed / N;
+    const count = Math.ceil(part * missed.value - 0.05);
+    label.textContent = morph > 0.5 ? doneLabel : 'a month from ' + count + ' missed call' + (count === 1 ? '' : 's') + ' a week';
+    update();
+  }
+
+  /* Follow the scroll with a little smoothing, so mouse wheels don't look jumpy */
+  function follow(now) {
+    const goal = progress(), dt = Math.min(0.05, (now - prev) / 1000);
+    prev = now;
+    shown += (goal - shown) * (1 - Math.exp(-dt * 11));
+    if (Math.abs(goal - shown) < 0.0006) shown = goal;
+    draw(shown);
+    frame = shown === goal ? 0 : requestAnimationFrame(follow);
+  }
+  addEventListener('scroll', () => {
+    if (pinned && !frame && progress() !== shown) { prev = performance.now(); frame = requestAnimationFrame(follow); }
+  }, { passive: true });
+
+  /* Tabbing to a slider jumps to where the sliders are showing */
+  form.addEventListener('focusin', () => {
+    if (pinned && progress() < 0.88) scrollTo({ top: anchor.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+  });
+
+  setup();
+  addEventListener('resize', setup);
+  addEventListener('load', setup);
+  if (document.fonts) document.fonts.ready.then(setup);
+  still.addEventListener('change', setup);
 })();
 
-/* Mobile call bar: hidden while the hero or final section is on screen */
+/* Mobile call bar: hidden while the hero, sliders, or final section is on screen */
 (() => {
   const bar = document.querySelector('.callbar');
-  const zones = [...document.querySelectorAll('.hero, .final')];
+  const zones = [...document.querySelectorAll('.hero, .runway, .final')];
   if (!bar || !('IntersectionObserver' in window)) return;
   const visible = new Set(zones);
   const io = new IntersectionObserver(entries => {
