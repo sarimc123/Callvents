@@ -1,41 +1,70 @@
 <!DOCTYPE html>
+<!--
+  BEFORE LAUNCH: find and replace these across the file
+  +10000000000        demo number, digits only
+  (000) 000-0000      demo number, as shown to visitors
+  YOUR-USERNAME       Cal.com username
+  hello@example.com   business email
+  YOUR-DOMAIN.com     your domain
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CallVents | AI receptionist for HVAC shops</title>
 <meta name="description" content="CallVents answers the calls your HVAC shop misses, books the job, and sends you the details within a minute. Try it free for 14 days.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta name="theme-color" content="#13233A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CallVents">
+<meta property="og:title" content="When your HVAC shop can't pick up, CallVents does.">
+<meta property="og:description" content="Answers missed calls, books the job, and sends you the details within a minute. Free for 14 days.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<!-- Add a 1200x630 image, then uncomment:
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og.png">
+<meta name="twitter:card" content="summary_large_image"> -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313233A'/%3E%3Cg fill='%23F3B65B'%3E%3Cpath d='M16 16C14 10 15 5 19 4c2 4 0 8-3 12z'/%3E%3Cpath d='M16 16C14 10 15 5 19 4c2 4 0 8-3 12z' transform='rotate(120 16 16)'/%3E%3Cpath d='M16 16C14 10 15 5 19 4c2 4 0 8-3 12z' transform='rotate(240 16 16)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://YOUR-DOMAIN.com/#org","name":"CallVents","url":"https://YOUR-DOMAIN.com/","email":"hello@example.com","telephone":"+10000000000"},
+{"@type":"Service","name":"CallVents AI receptionist","serviceType":"AI phone answering for HVAC companies","provider":{"@id":"https://YOUR-DOMAIN.com/#org"},"areaServed":"US","audience":{"@type":"BusinessAudience","audienceType":"HVAC companies"}}
+]}
+</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --night:#13233A; --night-2:#1A2E4A; --night-line:#2A4266; --ground:#0B1626;
-  --moon:#E8EEF6; --haze:#9DB0C8; --lamp:#F3B65B; --lamp-deep:#E39F3A;
-  --paper:#EEF1F4; --card:#F7F8FA; --ink:#14213A; --slate:#56657A; --rule:#CDD5DE;
-  --alarm:#C3422C;
-  --ease-out:cubic-bezier(.23,1,.32,1);
-  --ease-soft:cubic-bezier(.22,1,.36,1);
+  --moon:#E8EEF6; --dusk:#C3CFDE; --haze:#9DB0C8; --lamp:#F3B65B; --lamp-deep:#E39F3A;
+  --paper:#EEF1F4; --ink:#14213A; --slate:#526076; --rule:#CDD5DE; --alarm:#B93A25;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --street:max(130px,9.1vw);
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 svg{display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--lamp)}
 .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:24px}
 h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(2.4rem,4.8vw,3.7rem)}
 h2{font-size:clamp(1.8rem,3.2vw,2.6rem);max-width:20ch}
 h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.015em}
-p{max-width:62ch}
+p{max-width:62ch;text-wrap:pretty}
 section{padding-block:clamp(72px,9vw,120px)}
 .intro{margin-top:16px;color:var(--slate);font-size:1.1rem}
+.dark{background:var(--night);color:var(--moon)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:50;background:var(--lamp);color:var(--night);padding:12px 18px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
 
-/* Heading-left, content-right layout */
+/* Heading left, content right */
 .split{display:grid;grid-template-columns:.38fr .62fr;gap:48px;align-items:start}
 .split>h2{position:sticky;top:40px}
 
@@ -45,59 +74,82 @@ section{padding-block:clamp(72px,9vw,120px)}
 .btn:active{transform:scale(.97)}
 .btn-lamp{background:var(--lamp);color:var(--night)}
 .btn-lamp:hover{background:var(--lamp-deep)}
-.btn-line-night{border-color:rgba(232,238,246,.45);color:var(--moon)}
-.btn-line-night:hover{border-color:var(--moon);background:rgba(232,238,246,.06)}
-.btn-line{border-color:var(--ink);color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-line{border-color:currentColor}
+.btn-line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dark .btn-line{border-color:rgba(232,238,246,.45)}
+.dark .btn-line:hover{border-color:var(--moon);background:rgba(232,238,246,.06);color:var(--moon)}
 
-/* Town silhouette */
-.town{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;pointer-events:none}
+/* Street */
+.street{position:absolute;left:0;bottom:0;width:100%;height:var(--street);pointer-events:none}
+.pane{fill:var(--lamp);opacity:0;transition:opacity 400ms ease}
+.pane.on{opacity:1}
 
 /* Hero */
-.hero{background:var(--night);color:var(--moon);position:relative;overflow:hidden;padding-bottom:170px}
-.nav{display:flex;justify-content:space-between;align-items:center;height:76px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.hero{position:relative;overflow:hidden;padding-bottom:calc(var(--street) + 56px)}
+.nav{display:flex;align-items:center;gap:32px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em;margin-right:auto}
 .logo svg{width:26px;height:26px}
-.nav-call{font-weight:600;font-size:.92rem;text-decoration:none;padding:9px 16px;border:1.5px solid rgba(232,238,246,.35);border-radius:999px;font-variant-numeric:tabular-nums;transition:border-color 150ms ease}
+.nav-links{display:flex;gap:26px;font-size:.94rem;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--dusk);padding-block:8px;transition:color 150ms ease}
+.nav-links a:hover{color:var(--moon)}
+.nav-call{font-weight:600;font-size:.92rem;text-decoration:none;padding:9px 16px;border:1.5px solid rgba(232,238,246,.35);border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:border-color 150ms ease}
 .nav-call:hover{border-color:var(--moon)}
 .nav-call span{color:var(--haze);margin-right:6px}
-.hero-grid{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center;padding-top:clamp(28px,5vw,64px)}
-.lead{margin-top:22px;font-size:1.18rem;color:#C3CFDE}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px;align-items:center;padding-top:clamp(24px,3.6vw,52px)}
+.lead{margin-top:22px;font-size:1.18rem;color:var(--dusk);max-width:46ch}
 .fine{margin-top:16px;font-size:.92rem;color:var(--haze)}
 
-/* Live call card */
+/* Call demo */
 .call{background:var(--night-2);border:1px solid var(--night-line);border-radius:18px;padding:20px 22px 22px;box-shadow:0 40px 80px -40px rgba(4,10,22,.7)}
-.call-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--night-line)}
-.call-top b{display:block;font-size:1rem;color:var(--moon)}
+.call-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.call-top b{display:block;font-size:1rem}
 .call-top small{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--haze);margin-top:2px}
 .call-top small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lamp)}
 .timer{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--haze);padding-top:2px}
+.tabs{display:flex;gap:26px;margin-top:10px;border-bottom:1px solid var(--night-line)}
+.tab{min-height:44px;padding:0;margin-bottom:-1px;background:none;border:0;border-bottom:2px solid transparent;color:var(--haze);font-size:.92rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:color 150ms ease,border-color 150ms ease}
+.tab:hover{color:var(--moon)}
+.tab[aria-selected=true]{color:var(--moon);border-bottom-color:var(--lamp)}
+html:not(.js) .tabs,html:not(.js) .timer{display:none}
+.panels{display:grid;grid-template-columns:minmax(0,1fr)}
+.panel{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between}
+.panel:not(.active){visibility:hidden}
 .lines{list-style:none;padding:16px 0 0;display:grid;gap:11px}
-.line{display:grid;grid-template-columns:78px 1fr;gap:12px;font-size:.97rem;line-height:1.45;color:var(--moon)}
+.line{display:grid;grid-template-columns:78px 1fr;gap:12px;font-size:.97rem;line-height:1.45}
 .who{font-size:.8rem;font-weight:600;color:var(--haze);padding-top:3px}
 .ai .who{color:var(--lamp)}
 .sent{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:12px;padding:14px 16px;transform-origin:50% 100%}
-.sent-head{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:8px}
-.sent-head b{font-weight:700}
-.sent-head span{color:var(--slate);font-variant-numeric:tabular-nums}
+.sent-head{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;margin-bottom:8px}
+.sent-head span{color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sent dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:.92rem}
 .sent dt{color:var(--slate)}
-.sent dd{margin:0;font-weight:600}
-.js .line{opacity:0;transform:translateY(6px)}
-.js .sent{opacity:0;transform:scale(.96)}
-.js .line.on{opacity:1;transform:none;transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
-.js .sent.on{opacity:1;transform:none;transition:opacity 280ms var(--ease-out),transform 280ms var(--ease-out)}
-.call.reset .line,.call.reset .sent{opacity:0!important;transition:opacity 200ms ease!important}
+.sent dd{font-weight:600}
+.urgent .sent-head b,.sent dd.yes{color:var(--alarm)}
+.demo-ready .line{opacity:0;transform:translateY(6px)}
+.demo-ready .sent{opacity:0;transform:scale(.96)}
+.demo-ready .line.on,.demo-ready .sent.on{opacity:1;transform:none;transition:opacity 260ms var(--ease),transform 260ms var(--ease)}
 
-/* Flow */
+/* Missed calls */
+.missed{padding-block:clamp(64px,7.5vw,100px)}
+.missed-grid{display:grid;grid-template-columns:1fr minmax(0,440px);gap:64px;align-items:center}
+.missed h2{max-width:17ch}
+.log{border-top:2px solid var(--ink)}
+.log div{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule);font-size:1.15rem}
+.log svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.log b{margin-right:auto}
+.log span{color:var(--slate);font-size:1rem;font-variant-numeric:tabular-nums}
+.log .miss b,.log .miss svg{color:var(--alarm)}
+
+/* What happens to a missed call */
+.flow{border-top:1px solid var(--rule)}
 .track{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s;border-top:2px solid var(--ink)}
 .track li{counter-increment:s;position:relative;padding-top:40px}
 .track li::before{content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.95rem}
 .track li:last-child::before{background:var(--lamp);border-color:var(--lamp)}
-.track strong{display:block;font-size:1.1rem;margin-bottom:6px}
+.track strong{display:block;font-size:1.1rem;line-height:1.35;margin-bottom:6px}
 .track p{color:var(--slate)}
 
-/* Savings calculator */
+/* Calculator */
 .calc{border-top:1px solid var(--rule)}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:stretch}
 .field{padding:22px 0;border-bottom:1px solid var(--rule)}
@@ -105,20 +157,20 @@ section{padding-block:clamp(72px,9vw,120px)}
 .field-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .field label{font-weight:700}
 .field output{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
-.field input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin-top:10px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--rule) var(--p,50%)) center/100% 6px no-repeat;cursor:pointer}
-.field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink);transition:transform 150ms ease}
-.field input[type=range]:active::-webkit-slider-thumb{transform:scale(1.1)}
-.field input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink)}
-.field input[type=range]::-moz-range-track{background:transparent}
-.results{background:var(--night);color:var(--moon);border-radius:18px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.field input{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin-top:8px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--rule) var(--p,50%)) center/100% 6px no-repeat;cursor:pointer}
+.field input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink);transition:transform 150ms ease}
+.field input:active::-webkit-slider-thumb{transform:scale(1.1)}
+.field input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lamp);border:2px solid var(--ink)}
+.field input::-moz-range-track{background:transparent}
+.results{border-radius:18px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .res-num{display:block;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.05}
 .big .res-num{color:var(--lamp);font-size:clamp(2.6rem,5vw,3.8rem)}
-.res-label{display:block;margin-top:6px;color:#C3CFDE}
+.res-label{display:block;margin-top:6px;color:var(--dusk);line-height:1.45}
 .res-sub{display:block;margin-top:4px;font-size:.92rem;color:var(--haze);font-variant-numeric:tabular-nums}
 .res-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--night-line);padding-top:24px}
-.calc-note{margin-top:20px;font-size:.88rem;color:var(--slate)}
+.calc-note{margin-top:20px;font-size:.9rem;color:var(--slate);max-width:80ch}
 
-/* Handles */
+/* Handling */
 .handles{border-top:1px solid var(--rule)}
 .row{padding:28px 0;border-bottom:1px solid var(--rule)}
 .row:first-child{border-top:2px solid var(--ink)}
@@ -128,20 +180,19 @@ section{padding-block:clamp(72px,9vw,120px)}
 .em-list{margin-top:18px}
 .em-list div{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding:14px 0;border-top:1px solid var(--rule)}
 .em-list dt{font-weight:700}
-.em-list dd{margin:0}
 
-/* LSA band */
-.lsa{background:var(--night);color:var(--moon);padding-block:64px}
-.lsa .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+/* Google ads band */
+.lsa{padding-block:64px}
+.lsa .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 .lsa h2{font-size:clamp(1.4rem,2.6vw,2rem);max-width:none}
-.lsa p{color:#C3CFDE;margin-top:10px}
+.lsa p{color:var(--dusk);margin-top:10px}
 
 /* Trial */
 .terms{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--rule)}
 .terms div{padding:22px 32px 22px 0;border-bottom:1px solid var(--rule)}
 .terms div:nth-child(even){padding:22px 0 22px 32px;border-left:1px solid var(--rule)}
 .terms dt{font-weight:700}
-.terms dd{margin:4px 0 0;color:var(--slate)}
+.terms dd{margin-top:4px;color:var(--slate)}
 .who-note{margin-top:32px;color:var(--slate)}
 .who-note b{color:var(--ink)}
 
@@ -149,155 +200,142 @@ section{padding-block:clamp(72px,9vw,120px)}
 .faq{border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq details:first-child{border-top:2px solid var(--ink)}
-.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:700;font-size:1.08rem;position:relative}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:700;font-size:1.08rem;line-height:1.4;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:500;color:var(--slate)}
-.faq details[open] summary::after{content:"\2212"}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--slate);transition:transform 200ms var(--ease)}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(0)}
 .faq details p{padding-bottom:22px;color:var(--slate)}
+@supports (interpolate-size:allow-keywords){
+  @media (prefers-reduced-motion:no-preference){
+    .faq details{interpolate-size:allow-keywords}
+    .faq details::details-content{height:0;overflow:clip;transition:height 240ms var(--ease),content-visibility 240ms allow-discrete}
+    .faq details[open]::details-content{height:auto}
+  }
+}
 
 /* Final + footer */
-.final{background:var(--night);color:var(--moon);position:relative;overflow:hidden;padding-bottom:210px}
+.final{position:relative;overflow:hidden;padding-bottom:calc(var(--street) + 64px)}
 .final h2{max-width:18ch}
-.final p{margin-top:16px;color:#C3CFDE;font-size:1.1rem}
+.final p{margin-top:16px;color:var(--dusk);font-size:1.1rem}
+.bignum{display:inline-block;margin-top:28px;font-weight:700;letter-spacing:-.035em;font-size:clamp(2.1rem,7vw,4.6rem);line-height:1.05;color:var(--lamp);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bignum:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.final .actions{margin-top:28px}
 .foot{background:var(--ground);color:var(--haze);font-size:.9rem;padding-block:36px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
 .foot strong{color:var(--moon);font-size:1.05rem;letter-spacing:-.02em}
-.foot p{max-width:52ch;margin-top:4px}
+.foot p{max-width:56ch;margin-top:4px}
+.foot a{text-underline-offset:3px}
+.foot a:hover{color:var(--moon)}
 
-/* Mobile call bar (hidden on desktop) */
 .callbar{display:none}
 
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .call{max-width:540px}
+  .nav-links{display:none}
+  .hero-grid,.missed-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .call{width:100%;max-width:540px}
+  .missed-grid{gap:32px}
   .track{grid-template-columns:1fr 1fr;row-gap:56px;border-top:0}
   .track li{border-top:2px solid var(--ink)}
-  .calc-grid{grid-template-columns:1fr;gap:32px}
-  .split{grid-template-columns:1fr;gap:8px}
-  .split>h2{position:static;margin-bottom:24px}
+  .calc-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .split{grid-template-columns:minmax(0,1fr);gap:28px}
+  .split>h2{position:static}
 }
-
-/* ---------- Phones ---------- */
 @media (max-width:760px){
-  section{padding-block:56px}
+  section,.missed{padding-block:56px}
   h1{font-size:2.15rem}
   h2{font-size:1.7rem}
-  .intro{font-size:1rem;margin-top:12px}
   .wrap{padding-inline:20px}
-
-  /* Nav + hero */
+  .intro{font-size:1rem;margin-top:12px}
   .nav{height:64px}
   .nav-call{display:none}
-  .hero{padding-bottom:120px}
+  .hero{padding-bottom:calc(var(--street) + 36px)}
   .hero-grid{padding-top:12px;gap:36px}
   .lead{font-size:1.05rem;margin-top:16px}
   .actions{margin-top:24px;gap:10px}
-  .actions .btn{flex:1 1 100%}
-  .fine{font-size:.88rem}
-
-  /* Call demo */
+  .actions .btn,.lsa .btn{flex:1 1 100%;width:100%}
   .call{padding:16px 16px 18px;border-radius:16px}
-  .call-top{padding-bottom:12px}
-  .call-top b{font-size:.95rem}
-  .call-top small{font-size:.8rem}
+  .tabs{justify-content:space-between;gap:8px}
+  .tab{font-size:.86rem}
   .lines{gap:9px;padding-top:12px}
   .line{grid-template-columns:62px 1fr;gap:10px;font-size:.92rem}
   .who{font-size:.74rem}
   .sent{margin-top:14px;padding:12px 14px}
-  .sent-head{font-size:.82rem}
-  .sent dl{font-size:.86rem}
-
-  /* Sections */
+  .sent dl{font-size:.88rem}
+  .log div{padding:15px 0;font-size:1.05rem}
   .track{margin-top:40px}
   .calc-grid{margin-top:28px;gap:24px}
   .field{padding:16px 0}
-  .results{padding:24px;gap:22px;border-radius:16px}
-  .big .res-num{font-size:2.5rem}
-  .res-num{font-size:1.8rem}
-  .res-label{font-size:.9rem}
-  .res-row{gap:16px;padding-top:20px}
-  .calc-note{font-size:.84rem}
-  .split>h2{margin-bottom:20px}
+  .results{padding:24px;border-radius:16px}
   .row{padding:22px 0}
-  .em-list div{padding:12px 0}
   .lsa{padding-block:48px}
-  .lsa .wrap{grid-template-columns:1fr;gap:20px}
-  .lsa .btn{width:100%}
-  .terms{grid-template-columns:1fr;margin-top:28px}
+  .lsa .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  .terms{grid-template-columns:minmax(0,1fr);margin-top:28px}
   .terms div,.terms div:nth-child(even){padding:16px 0;border-left:0}
-  .who-note{margin-top:24px;font-size:.95rem}
   .faq summary{padding:18px 40px 18px 0;font-size:1rem}
-  .faq details p{padding-bottom:18px}
-  .final{padding-bottom:140px}
+  .final{padding-bottom:calc(var(--street) + 40px)}
   .final p{font-size:1rem}
-  .town{height:96px}
-  .foot .wrap{flex-direction:column;gap:20px}
-
-  /* Call bar: slides in only after the hero, hides at the final section */
-  body{padding-bottom:80px}
-  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;min-height:54px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35);transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform 300ms var(--ease-out),opacity 300ms var(--ease-out)}
-  .callbar.show{transform:none;opacity:1;pointer-events:auto}
-  .callbar.show:active{transform:scale(.97)}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:54px;border-radius:14px;box-shadow:0 10px 30px rgba(11,22,38,.35);transform:translateY(90px);visibility:hidden;transition:transform 300ms var(--ease),visibility 300ms}
+  .callbar.show{transform:none;visibility:visible}
 }
-@media (max-width:560px){
-  /* Steps become a vertical timeline */
-  .track{grid-template-columns:1fr;row-gap:0}
+@media (max-width:600px){
+  :root{--street:86px}
+  .street{left:-84px;width:calc(100% + 84px)}
+  .track{grid-template-columns:minmax(0,1fr);row-gap:0}
   .track li{border-top:0;padding:0 0 26px 52px}
   .track li:last-child{padding-bottom:0}
-  .track li::before{top:-2px}
-  .track li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:2px;background:var(--rule)}
-  .track strong{font-size:1.05rem;margin-bottom:2px}
-  .em-list div{grid-template-columns:1fr;gap:4px}
+  .track li::before{top:-4px}
+  .track li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:10px;width:2px;background:var(--rule)}
+  .em-list div{grid-template-columns:minmax(0,1fr);gap:4px}
 }
-@media (max-width:370px){
-  .res-row{grid-template-columns:1fr}
+@media (max-width:360px){
+  .tab{font-size:.78rem}
+  .res-row{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){
-  .callbar{transition:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
-
-/* Scroll reveal */
-.js .reveal{opacity:0;transform:translateY(24px)}
-.js .reveal.in{opacity:1;transform:none;transition:opacity 800ms var(--ease-soft),transform 900ms var(--ease-soft);transition-delay:var(--d,0ms)}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
-<!-- Town silhouette, drawn once and reused -->
+<!-- Street artwork, drawn once and reused -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="town" viewBox="0 0 1440 160">
+  <symbol id="street" viewBox="0 0 1440 200">
     <g fill="#0F1C30">
-      <path d="M20 150V96L80 58L140 96V150Z"/><rect x="104" y="62" width="12" height="24"/>
-      <path d="M170 150V108L215 78L260 108V150Z"/>
-      <path d="M300 150V90L370 46L440 90V150Z"/><rect x="398" y="52" width="13" height="26"/>
-      <path d="M520 150V104L570 70L620 104V150Z"/>
-      <path d="M660 150V110L720 78L780 110V150Z"/><rect x="780" y="118" width="74" height="32"/>
-      <path d="M900 150V94L960 56L1020 94V150Z"/><rect x="980" y="60" width="12" height="22"/>
-      <path d="M1060 150V106L1105 76L1150 106V150Z"/>
-      <path d="M1190 150V92L1255 52L1320 92V150Z"/>
-      <path d="M1350 150V108L1395 78L1440 108V150Z"/>
+      <path d="M-10 188V138L35 106L80 138V188Z"/>
+      <path d="M135 188V122L185 84L235 122V188Z"/><path d="M208 88h11v24h-11z"/>
+      <path d="M279 188V132L325 98L371 132V188Z"/>
+      <path d="M415 188V118L465 78L515 118V188Z"/><path d="M432 84h11v24h-11z"/>
+      <path d="M559 188V130L605 96L651 130V188Z"/>
+      <path d="M690 188V136L736 104L782 136V188Z"/>
+      <path d="M876 128h124v60H876zM870 120h136v9H870zM896 104h30v16h-30z"/>
+      <path d="M1130 188V126L1182 88L1234 126V188Z"/><path d="M1204 94h11v24h-11z"/>
+      <path d="M1270 188V136L1314 104L1358 136V188Z"/>
+      <path d="M1396 188V130L1444 94V188Z"/>
     </g>
     <g fill="#1A2B45">
-      <rect x="44" y="108" width="14" height="16"/><rect x="102" y="108" width="14" height="16"/>
-      <rect x="207" y="116" width="14" height="16"/>
-      <rect x="330" y="104" width="16" height="18"/><rect x="358" y="122" width="22" height="28"/>
-      <rect x="548" y="114" width="14" height="16"/><rect x="580" y="114" width="14" height="16"/>
-      <rect x="700" y="120" width="14" height="14"/><rect x="730" y="120" width="14" height="14"/>
-      <rect x="930" y="106" width="14" height="16"/>
-      <rect x="1097" y="116" width="14" height="16"/>
-      <rect x="1220" y="104" width="14" height="16"/><rect x="1276" y="104" width="14" height="16"/>
-      <rect x="1387" y="118" width="14" height="16"/>
-      <rect x="448" y="128" width="30" height="22" rx="2"/>
+      <path d="M26 150h18v18H26z"/>
+      <path d="M158 136h18v20h-18zM194 136h18v20h-18z"/>
+      <path d="M300 144h18v20h-18zM334 150h18v38h-18z"/>
+      <path d="M438 132h18v20h-18zM474 132h18v20h-18z"/>
+      <path d="M581 142h16v18h-16zM613 142h16v18h-16z"/>
+      <path d="M714 148h16v18h-16zM742 148h16v18h-16z"/>
+      <path d="M886 135h50v8h-50zM886 150h26v20h-26zM920 150h16v38h-16zM948 146h42v42h-42z"/>
+      <path d="M1022 182v-20q0-3 3-3h32l10 11h6q3 0 3 3v9z"/>
+      <path d="M1156 140h18v20h-18zM1192 140h18v20h-18z"/>
+      <path d="M1305 148h18v18h-18z"/><path d="M1418 144h16v18h-16z"/>
     </g>
-    <path d="M452 134h22M452 139h22M452 144h22" stroke="#0F1C30" stroke-width="2"/>
-    <rect x="392" y="104" width="16" height="18" fill="#F3B65B"/>
-    <rect x="976" y="106" width="14" height="16" fill="#F3B65B" opacity=".35"/>
-    <rect x="0" y="148" width="1440" height="12" fill="#0B1626"/>
+    <path d="M948 156h42M948 166h42M948 176h42" stroke="#0F1C30" stroke-width="2"/>
+    <circle cx="1034" cy="183" r="5" fill="#0B1626"/><circle cx="1064" cy="183" r="5" fill="#0B1626"/>
+    <path d="M0 187h1440v13H0z" fill="#0B1626"/>
   </symbol>
 </svg>
 
-<header class="hero">
+<header class="hero dark" id="top">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="CallVents home">
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -311,61 +349,167 @@ section{padding-block:clamp(72px,9vw,120px)}
       </svg>
       CallVents
     </a>
-    <!-- REPLACE: demo number (link + text) -->
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#savings">Savings</a>
+      <a href="#trial">Free trial</a>
+      <a href="#questions">Questions</a>
+    </nav>
     <a class="nav-call" href="tel:+10000000000"><span>Demo line</span>(000) 000-0000</a>
   </div>
 
-  <div class="wrap hero-grid" id="top">
+  <div class="wrap hero-grid">
     <div>
       <h1>When your HVAC shop can't pick up, CallVents does.</h1>
-      <p class="lead">HVAC shops miss about 2 of every 3 calls. CallVents answers after hours and while you're on a job, books the appointment, and sends you the details within a minute.</p>
+      <p class="lead">It answers after hours and while you're on a job, books the appointment, and sends you the details within a minute.</p>
       <div class="actions">
         <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
-        <!-- REPLACE: Cal.com link -->
-        <a class="btn btn-line-night" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+        <a class="btn btn-line" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
       </div>
       <p class="fine">Free for 14 days. No card needed. Built only for HVAC shops.</p>
     </div>
 
-    <div class="call" id="call" role="region" aria-label="Example after-hours call answered by CallVents">
+    <div class="call" id="call" role="region" aria-label="Example calls answered by CallVents">
       <div class="call-top">
         <div><b>Ridgeline Heating &amp; Air</b><small>Answered by CallVents</small></div>
         <span class="timer" aria-hidden="true">00:00</span>
       </div>
-      <ol class="lines">
-        <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline Heating &amp; Air. I'm the AI assistant, and this call may be recorded. How can I help?</span></li>
-        <li class="line"><span class="who">Caller</span><span>Our furnace quit and it's 19 degrees out.</span></li>
-        <li class="line ai"><span class="who">CallVents</span><span>I'm sorry. What's your name and address?</span></li>
-        <li class="line"><span class="who">Caller</span><span>Maria Lopez, 412 Oak Street.</span></li>
-        <li class="line ai"><span class="who">CallVents</span><span>Thanks, Maria. Is anyone in the home elderly, or an infant?</span></li>
-        <li class="line"><span class="who">Caller</span><span>No, just us.</span></li>
-        <li class="line ai"><span class="who">CallVents</span><span>You're booked for tomorrow between 9 and 11 AM. You'll get a text confirmation shortly.</span></li>
-      </ol>
-      <div class="sent">
-        <div class="sent-head"><b>Sent to the owner</b><span>11:42 PM</span></div>
-        <dl>
-          <dt>Name</dt><dd>Maria Lopez</dd>
-          <dt>Issue</dt><dd>No heat, furnace quit</dd>
-          <dt>Address</dt><dd>412 Oak St</dd>
-          <dt>Booked</dt><dd>Thu, 9–11 AM</dd>
-          <dt>Emergency</dt><dd>No</dd>
-        </dl>
+
+      <div class="tabs" role="tablist" aria-label="Example calls">
+        <button class="tab" type="button" role="tab" id="t-heat" data-call="heat" aria-controls="p-heat" aria-selected="true">No heat</button>
+        <button class="tab" type="button" role="tab" id="t-gas" data-call="gas" aria-controls="p-gas" aria-selected="false" tabindex="-1">Gas smell</button>
+        <button class="tab" type="button" role="tab" id="t-price" data-call="price" aria-controls="p-price" aria-selected="false" tabindex="-1">Pricing</button>
+        <button class="tab" type="button" role="tab" id="t-area" data-call="area" aria-controls="p-area" aria-selected="false" tabindex="-1">Out of area</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel active" role="tabpanel" id="p-heat" data-call="heat" data-end="52" aria-labelledby="t-heat">
+          <ol class="lines">
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line"><span class="who">Caller</span><span>Our furnace quit and it's 19 degrees out.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>I'm sorry. What's your name and address?</span></li>
+            <li class="line"><span class="who">Caller</span><span>Maria Lopez, 412 Oak Street.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks, Maria. Is anyone in the home elderly, or an infant?</span></li>
+            <li class="line"><span class="who">Caller</span><span>No, just us.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>You're booked for tomorrow between 9 and 11 AM. You'll get a text confirmation shortly.</span></li>
+          </ol>
+          <div class="sent">
+            <div class="sent-head"><b>Sent to the owner</b><span>11:42 PM</span></div>
+            <dl>
+              <dt>Name</dt><dd>Maria Lopez</dd>
+              <dt>Issue</dt><dd>No heat, furnace quit</dd>
+              <dt>Address</dt><dd>412 Oak St</dd>
+              <dt>Booked</dt><dd>Thu, 9 to 11 AM</dd>
+              <dt>Emergency</dt><dd>No</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-gas" data-call="gas" data-end="31" aria-labelledby="t-gas">
+          <ol class="lines">
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line"><span class="who">Caller</span><span>I smell gas in my basement.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Please get everyone out of the house now. Once you're outside, call 911 or your gas company.</span></li>
+            <li class="line"><span class="who">Caller</span><span>Okay, we're heading out.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Good. I'm connecting you to the owner.</span></li>
+            <li class="line"><span class="who">Owner</span><span>This is Mike. Is everyone outside?</span></li>
+          </ol>
+          <div class="sent urgent">
+            <div class="sent-head"><b>Urgent alert to the owner</b><span>2:07 AM</span></div>
+            <dl>
+              <dt>Phone</dt><dd>(614) 555-0142</dd>
+              <dt>Issue</dt><dd>Gas smell, basement</dd>
+              <dt>Told to</dt><dd>Leave, call 911 or gas company</dd>
+              <dt>Transfer</dt><dd>Answered by Mike</dd>
+              <dt>Emergency</dt><dd class="yes">Yes</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-price" data-call="price" data-end="38" aria-labelledby="t-price">
+          <ol class="lines">
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line"><span class="who">Caller</span><span>What would a new furnace run me?</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>I don't have a price for that, so I won't guess. A diagnostic visit is $89, or the owner can call you.</span></li>
+            <li class="line"><span class="who">Caller</span><span>Have him call me. Tom Reyes, this number.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks, Tom. I'll pass that along now.</span></li>
+          </ol>
+          <div class="sent">
+            <div class="sent-head"><b>Sent to the owner</b><span>7:15 PM</span></div>
+            <dl>
+              <dt>Name</dt><dd>Tom Reyes</dd>
+              <dt>Asked</dt><dd>Price of a new furnace</dd>
+              <dt>Told</dt><dd>$89 diagnostic visit</dd>
+              <dt>Next step</dt><dd>Call him back</dd>
+              <dt>Emergency</dt><dd>No</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-area" data-call="area" data-end="34" aria-labelledby="t-area">
+          <ol class="lines">
+            <li class="line ai"><span class="who">CallVents</span><span>Thanks for calling Ridgeline. I'm an AI assistant, and this call may be recorded. How can I help?</span></li>
+            <li class="line"><span class="who">Caller</span><span>Can someone service my heat pump? I'm at 88 Pine Road in Milford.</span></li>
+            <li class="line ai"><span class="who">CallVents</span><span>Milford is outside the area Ridgeline covers, so I can't book that. Should I pass your details to the owner anyway?</span></li>
+            <li class="line"><span class="who">Caller</span><span>No, that's okay. Thanks for telling me.</span></li>
+          </ol>
+          <div class="sent">
+            <div class="sent-head"><b>Sent to the owner</b><span>12:31 PM</span></div>
+            <dl>
+              <dt>Issue</dt><dd>Heat pump service</dd>
+              <dt>Address</dt><dd>88 Pine Rd, Milford</dd>
+              <dt>Booked</dt><dd>No, outside service area</dd>
+              <dt>Next step</dt><dd>None needed</dd>
+              <dt>Emergency</dt><dd>No</dd>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <svg class="town" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#town" width="1440" height="160"/></svg>
+  <!-- The house with its lights on is the one calling -->
+  <svg class="street" viewBox="0 70 1440 130" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+    <use href="#street" width="1440" height="200"/>
+    <path class="pane on" data-call="heat" d="M194 136h18v20h-18z"/>
+    <path class="pane" data-call="gas" d="M300 144h18v20h-18z"/>
+    <path class="pane" data-call="price" d="M438 132h18v20h-18z"/>
+    <path class="pane" data-call="area" d="M613 142h16v18h-16z"/>
+  </svg>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="flow">
+  <section class="missed">
+    <div class="wrap missed-grid">
+      <div>
+        <h2>About 2 of every 3 calls to HVAC companies never reach a person</h2>
+        <p class="intro">That counts every call, quick hang-ups included. Check last month's call log to see yours.</p>
+      </div>
+      <div class="log" aria-hidden="true">
+        <div class="miss">
+          <svg viewBox="0 0 24 24"><path d="M23 1l-6 6M17 1l6 6M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <b>Missed call</b><span>10:42 AM</span>
+        </div>
+        <div class="miss">
+          <svg viewBox="0 0 24 24"><path d="M23 1l-6 6M17 1l6 6M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <b>Missed call</b><span>1:15 PM</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24"><path d="M16 4l2.5 2.5L23 2M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <b>Answered</b><span>3:30 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="how">
     <div class="wrap">
-      <h2>What happens to a missed call</h2>
+      <h2>What happens to a call you miss</h2>
       <p class="intro">Your main line works the same as today. CallVents only gets the calls that would have gone to voicemail.</p>
       <ol class="track">
         <li><strong>A customer calls your shop</strong><p>Your normal number. Nothing changes for them.</p></li>
-        <li><strong>Nobody picks up</strong><p>You're on a roof, on another call, or it's 11pm.</p></li>
+        <li><strong>Nobody picks up</strong><p>You're on a roof, on another call, or it's 11 PM.</p></li>
         <li><strong>CallVents answers</strong><p>It books the job, answers questions, or transfers emergencies to you.</p></li>
         <li><strong>You get the details</strong><p>Name, issue, address, and booked time, by text or email, within a minute.</p></li>
       </ol>
@@ -377,33 +521,34 @@ section{padding-block:clamp(72px,9vw,120px)}
       <h2>What your missed calls could be worth</h2>
       <p class="intro">Set the numbers to match your shop. These are estimates, not promises.</p>
       <div class="calc-grid">
-        <form class="inputs" onsubmit="return false">
+        <form onsubmit="return false">
           <div class="field">
             <div class="field-top"><label for="c-missed">Missed calls per week</label><output id="o-missed" for="c-missed">12</output></div>
             <input type="range" id="c-missed" min="1" max="60" step="1" value="12">
           </div>
           <div class="field">
-            <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">30%</output></div>
-            <input type="range" id="c-rate" min="10" max="80" step="5" value="30">
+            <div class="field-top"><label for="c-rate">Callers who would book a job</label><output id="o-rate" for="c-rate">20%</output></div>
+            <input type="range" id="c-rate" min="5" max="80" step="5" value="20">
           </div>
           <div class="field">
             <div class="field-top"><label for="c-value">Average job value</label><output id="o-value" for="c-value">$350</output></div>
-            <input type="range" id="c-value" min="100" max="1500" step="25" value="350">
+            <input type="range" id="c-value" min="100" max="2000" step="25" value="350">
           </div>
         </form>
-        <div class="results" aria-live="polite">
-          <div class="res big">
-            <span class="res-num" id="r-rev">$5,600</span>
+        <div class="results dark">
+          <div class="big">
+            <span class="res-num" id="r-rev">$3,500</span>
             <span class="res-label">a month in jobs you could be booking</span>
-            <span class="res-sub" id="r-year">About $67,200 a year</span>
+            <span class="res-sub" id="r-year">About $42,000 a year</span>
           </div>
           <div class="res-row">
-            <div class="res"><span class="res-num" id="r-jobs">16</span><span class="res-label">extra jobs a month</span></div>
-            <div class="res"><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
+            <div><span class="res-num" id="r-jobs">10</span><span class="res-label">extra jobs a month</span></div>
+            <div><span class="res-num" id="r-hours">4.3 hrs</span><span class="res-label">a month not spent returning voicemails</span></div>
           </div>
         </div>
       </div>
-      <p class="calc-note">Estimates from your numbers. Average job value starts at $350, the 2026 national average for an HVAC repair. Time assumes about 5 minutes per callback.</p>
+      <p class="sr-only" role="status" id="r-say"></p>
+      <p class="calc-note">Starting numbers come from Invoca's 2026 HVAC call data and Fixr's 2026 average repair cost. Time assumes about 5 minutes per callback.</p>
     </div>
   </section>
 
@@ -433,23 +578,25 @@ section{padding-block:clamp(72px,9vw,120px)}
     </div>
   </section>
 
-  <section class="lsa">
+  <section class="lsa dark">
     <div class="wrap">
       <div>
         <h2>Running Google Local Services Ads?</h2>
-        <p>Google now bills you for unanswered business-hours calls when the caller stays on the line more than 20 seconds. That's a lead you paid for and never talked to.</p>
+        <p>Google now charges you for a missed call during your listed hours once the caller stays on past 20 seconds. Voicemail counts too. CallVents won't remove the charge, but it answers the caller you're paying for.</p>
       </div>
       <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
     </div>
   </section>
 
-  <section class="trial">
+  <section class="trial" id="trial">
     <div class="wrap">
       <h2>Try it free for 14 days</h2>
       <p class="intro">The trial covers after-hours and overflow calls only. Your phone rings exactly like it does now.</p>
       <dl class="terms">
+        <div><dt>Cost</dt><dd>Free for the full 14 days. No card needed.</dd></div>
         <div><dt>Setup</dt><dd>One short call to go over your hours, service area, services, and who gets emergency transfers.</dd></div>
         <div><dt>Call forwarding</dt><dd>We turn it on together for your phone carrier while we're on the call.</dd></div>
+        <div><dt>Bookings</dt><dd>Each one comes to you as a request, and you confirm it.</dd></div>
         <div><dt>Weekly report</dt><dd>Calls caught, jobs booked, and estimated revenue saved.</dd></div>
         <div><dt>Day 14</dt><dd>Keep it, or turn forwarding off. Nothing to cancel.</dd></div>
       </dl>
@@ -457,16 +604,17 @@ section{padding-block:clamp(72px,9vw,120px)}
         <a class="btn btn-lamp" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
         <a class="btn btn-line" href="tel:+10000000000">Call the demo line</a>
       </div>
-      <p class="who-note">You'll work directly with <b>Sarim &amp; Brady</b>. We set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
+      <p class="who-note">You'll work directly with <b>Sarim, David, and Brady</b>. We set up your receptionist, read every call summary during your trial, and fix problems within 24 hours.</p>
     </div>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="questions">
     <div class="wrap split">
       <h2>Questions owners ask</h2>
       <div>
-        <details><summary>Will callers know it's AI?</summary><p>Yes. It tells them up front and lets them know the call may be recorded. Most callers just want their appointment booked.</p></details>
+        <details><summary>Will callers know it's AI?</summary><p>Yes. It tells them up front and lets them know the call may be recorded.</p></details>
         <details><summary>What if it gets something wrong?</summary><p>During your trial we read every call summary and listen to anything unusual. Problems get fixed within 24 hours.</p></details>
+        <details><summary>Will it make up a price?</summary><p>It only shares prices you've put on its list. For anything else, it takes a message and you call back.</p></details>
         <details><summary>Do I need a new phone number?</summary><p>No. You keep your number and forward only the calls you miss.</p></details>
         <details><summary>Does it work with ServiceTitan, Housecall Pro, or Jobber?</summary><p>During the trial it sends booking requests you confirm, so it works no matter what you use. Connecting your system directly can come after.</p></details>
         <details><summary>Does it replace my office staff?</summary><p>No. It only answers calls that would otherwise go to voicemail.</p></details>
@@ -475,16 +623,20 @@ section{padding-block:clamp(72px,9vw,120px)}
     </div>
   </section>
 
-  <section class="final">
+  <section class="final dark">
     <div class="wrap">
       <h2>Someone's furnace will quit tonight. Who picks up?</h2>
       <p>Call the demo line and try to trip it up. Ask about pricing, give it an address outside the service area, or tell it you smell gas.</p>
+      <a class="bignum" href="tel:+10000000000" aria-label="Call the demo line, (000) 000-0000">(000) 000-0000</a>
       <div class="actions">
         <a class="btn btn-lamp" href="tel:+10000000000">Call the demo line</a>
-        <a class="btn btn-line-night" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
+        <a class="btn btn-line" href="https://cal.com/YOUR-USERNAME/15min">Book a 15-minute call</a>
       </div>
     </div>
-    <svg class="town" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#town" width="1440" height="160"/></svg>
+    <svg class="street" viewBox="0 70 1440 130" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <use href="#street" width="1440" height="200"/>
+      <path d="M194 136h18v20h-18z" fill="#F3B65B"/>
+    </svg>
   </section>
 
 </main>
@@ -494,13 +646,14 @@ section{padding-block:clamp(72px,9vw,120px)}
     <div>
       <strong>CallVents</strong>
       <p>AI receptionist for HVAC shops.</p>
-      <!-- REPLACE: business email -->
       <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      <!-- Add once the pages exist:
+      <p><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></p> -->
     </div>
     <div>
-      <p>Calls handled by CallVents are recorded and used only to serve the business that receives them.</p>
-      <p>Missed-call figure: Invoca 2026 Home Services Benchmarks. Job value: Fixr 2026 HVAC repair cost guide. The call above is an example.</p>
-      <p>© 2026 CallVents</p>
+      <p>Calls handled by CallVents are recorded and used only to serve the business that receives them. The calls shown above are examples.</p>
+      <p>Sources: <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026">Invoca 2026 home services benchmarks</a>, <a href="https://www.fixr.com/articles/hvac-service-how-much-does-hvac-repair-cost">Fixr 2026 HVAC repair costs</a>, <a href="https://support.google.com/localservices/answer/7195435?hl=en">Google Local Services Help</a>.</p>
+      <p>© <span id="yr">2026</span> CallVents</p>
     </div>
   </div>
 </footer>
@@ -508,51 +661,80 @@ section{padding-block:clamp(72px,9vw,120px)}
 <a class="btn btn-lamp callbar" href="tel:+10000000000">Call the demo line</a>
 
 <script>
-/* Live call demo */
+/* Example calls */
 (() => {
   const card = document.getElementById('call');
   if (!card) return;
-  const lines = [...card.querySelectorAll('.line')];
-  const sent = card.querySelector('.sent');
+  const tabs = [...card.querySelectorAll('[role=tab]')];
+  const panels = [...card.querySelectorAll('.panel')];
+  const panes = [...document.querySelectorAll('.pane')];
   const timer = card.querySelector('.timer');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  let waits = [], tick = null, started = false;
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lines.forEach(l => l.classList.add('on'));
-    sent.classList.add('on');
-    timer.textContent = '01:12';
-    return;
-  }
+  function run(panel) {
+    started = true;
+    waits.forEach(clearTimeout);
+    waits = [];
+    clearInterval(tick);
+    card.querySelectorAll('.panel .on').forEach(el => el.classList.remove('on'));
+    const steps = [...panel.querySelectorAll('.line, .sent')];
+    const end = +panel.dataset.end;
 
-  let waits = [], tick = null, running = false;
-  const stop = () => { waits.forEach(clearTimeout); waits = []; clearInterval(tick); };
+    if (still) {
+      steps.forEach(s => s.classList.add('on'));
+      timer.textContent = fmt(end);
+      return;
+    }
 
-  function play() {
-    stop();
-    running = true;
-    card.classList.remove('reset');
-    lines.forEach(l => l.classList.remove('on'));
-    sent.classList.remove('on');
+    let t = 300, last = 0;
+    steps.forEach(step => {
+      waits.push(setTimeout(() => step.classList.add('on'), t));
+      last = t;
+      t += 380 + step.textContent.length * 7;
+    });
+
     const start = performance.now();
     timer.textContent = '00:00';
-    tick = setInterval(() => { timer.textContent = fmt((performance.now() - start) / 1000 * 11); }, 200);
-
-    let t = 300;
-    lines.forEach(l => {
-      waits.push(setTimeout(() => l.classList.add('on'), t));
-      t += Math.max(550, l.textContent.length * 13);
-    });
-    waits.push(setTimeout(() => { clearInterval(tick); sent.classList.add('on'); }, t + 100));
-    waits.push(setTimeout(() => {
-      card.classList.add('reset');
-      waits.push(setTimeout(play, 260));
-    }, t + 7000));
+    tick = setInterval(() => {
+      const done = Math.min(1, (performance.now() - start) / last);
+      timer.textContent = fmt(end * done);
+      if (done === 1) clearInterval(tick);
+    }, 100);
   }
 
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) play();
-    else if (!e.isIntersecting && running) { stop(); running = false; }
-  }, { threshold: 0.3 }).observe(card);
+  function select(call) {
+    tabs.forEach(tab => {
+      const on = tab.dataset.call === call;
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panes.forEach(p => p.classList.toggle('on', p.dataset.call === call));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.call === call));
+    run(panels.find(p => p.dataset.call === call));
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab.dataset.call));
+    tab.addEventListener('keydown', e => {
+      const end = tabs.length - 1;
+      const next = { ArrowRight: i === end ? 0 : i + 1, ArrowLeft: i === 0 ? end : i - 1, Home: 0, End: end }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      tabs[next].focus();
+      select(tabs[next].dataset.call);
+    });
+  });
+
+  card.classList.add('demo-ready');
+  if (!('IntersectionObserver' in window)) { select('heat'); return; }
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    if (!started) select('heat');
+  }, { threshold: 0.25 });
+  io.observe(card);
 })();
 
 /* Savings calculator */
@@ -562,33 +744,39 @@ section{padding-block:clamp(72px,9vw,120px)}
   if (!missed) return;
   const money = n => '$' + Math.round(n).toLocaleString('en-US');
   const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  let say;
 
   function update() {
-    const m = +missed.value, r = +rate.value / 100, v = +value.value;
-    $('o-missed').textContent = m;
+    const calls = +missed.value * 52 / 12;
+    const jobs = Math.round(calls * +rate.value / 100);
+    const revenue = jobs * +value.value;
+    $('o-missed').textContent = missed.value;
     $('o-rate').textContent = rate.value + '%';
-    $('o-value').textContent = money(v);
-    const callsPerMonth = m * 52 / 12;
-    const jobs = Math.round(callsPerMonth * r);
-    const revenue = jobs * v;
+    $('o-value').textContent = money(value.value);
+    rate.setAttribute('aria-valuetext', rate.value + '%');
+    value.setAttribute('aria-valuetext', money(value.value));
     $('r-jobs').textContent = jobs;
     $('r-rev').textContent = money(revenue);
     $('r-year').textContent = 'About ' + money(revenue * 12) + ' a year';
-    $('r-hours').textContent = (callsPerMonth * 5 / 60).toFixed(1) + ' hrs';
+    $('r-hours').textContent = (calls * 5 / 60).toFixed(1) + ' hrs';
     [missed, rate, value].forEach(fill);
+    return money(revenue) + ' a month from ' + jobs + ' extra jobs';
   }
 
-  [missed, rate, value].forEach(el => el.addEventListener('input', update));
+  [missed, rate, value].forEach(el => el.addEventListener('input', () => {
+    const text = update();
+    clearTimeout(say);
+    say = setTimeout(() => { $('r-say').textContent = text; }, 700);
+  }));
   update();
 })();
 
-/* Mobile call bar: show only when the hero and final section are off screen */
+/* Mobile call bar: hidden while the hero or final section is on screen */
 (() => {
   const bar = document.querySelector('.callbar');
-  const zones = [document.querySelector('.hero'), document.querySelector('.final')].filter(Boolean);
-  if (!bar) return;
-  if (!('IntersectionObserver' in window) || !zones.length) { bar.classList.add('show'); return; }
-  const visible = new Set();
+  const zones = [...document.querySelectorAll('.hero, .final')];
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const visible = new Set(zones);
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
     bar.classList.toggle('show', visible.size === 0);
@@ -596,31 +784,7 @@ section{padding-block:clamp(72px,9vw,120px)}
   zones.forEach(z => io.observe(z));
 })();
 
-/* Scroll reveal */
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const groups = [
-    '.flow h2, .flow .intro', '.track li',
-    '.calc h2, .calc .intro', '.calc-grid', '.calc-note',
-    '.handles h2', '.handles .row',
-    '.lsa .wrap',
-    '.trial h2, .trial .intro', '.terms > div', '.trial .actions, .who-note',
-    '.faq h2', '.faq details',
-    '.final .wrap'
-  ];
-  groups.forEach(sel => {
-    document.querySelectorAll(sel).forEach((el, i) => {
-      el.classList.add('reveal');
-      el.style.setProperty('--d', Math.min(i, 5) * 90 + 'ms');
-    });
-  });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-})();
+document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
